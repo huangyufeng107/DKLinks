@@ -373,8 +373,8 @@ html { scrollbar-gutter: stable; }
     <div class="doc-meta-list">
       <span><span class="meta-label">系统：</span>D客连 · SaaS平台</span>
       <span><span class="meta-label">板块：</span>多板块</span>
-      <span><span class="meta-label">版本：</span>v1.2.5</span>
-      <span><span class="meta-label">日期：</span>2026-11-24</span>
+      <span><span class="meta-label">版本：</span>v1.2.6</span>
+      <span><span class="meta-label">日期：</span>2026-11-30</span>
     </div>
   </div>
 
@@ -382,9 +382,9 @@ html { scrollbar-gutter: stable; }
     <aside class="version-sidebar" aria-label="版本快速索引">
       <div class="version-panel-title"><strong>版本快速索引</strong><button class="sidebar-collapse-unified version-toggle" type="button" id="versionLeftCollapse" aria-label="收起版本快速索引">收起侧栏</button></div>
       <label class="version-search-label" for="versionSearch">按版本号搜索</label>
-      <input class="version-search" id="versionSearch" type="search" placeholder="例如 v1.2.5" autocomplete="off">
+      <input class="version-search" id="versionSearch" type="search" placeholder="例如 v1.2.6" autocomplete="off">
       <p class="version-search-hint" id="versionSearchStatus" role="status">输入版本号，快速定位对应版本日志</p>
-      <nav class="version-nav" aria-label="选择版本"><a href="#version-125" data-version="version-125"><span>v1.2.5</span><small>2026-11-24</small></a><a href="#version-124" data-version="version-124"><span>v1.2.4</span><small>2026-11-18</small></a><a href="#version-123" data-version="version-123"><span>v1.2.3</span><small>2026-11-12</small></a><a href="#version-122" data-version="version-122"><span>v1.2.2</span><small>2026-10-26</small></a><a href="#version-121" data-version="version-121"><span>v1.2.1</span><small>2026-10-22</small></a><a href="#version-120" data-version="version-120"><span>v1.2.0</span><small>2026-09-29</small></a><a href="#version-111" data-version="version-111"><span>v1.1.1</span><small>2026-07-16</small></a><a href="#version-110" data-version="version-110"><span>v1.1.0</span><small>2026-07-10</small></a></nav>
+      <nav class="version-nav" aria-label="选择版本"><a href="#version-126" data-version="version-126"><span>v1.2.6</span><small>2026-11-30</small></a><a href="#version-125" data-version="version-125"><span>v1.2.5</span><small>2026-11-24</small></a><a href="#version-124" data-version="version-124"><span>v1.2.4</span><small>2026-11-18</small></a><a href="#version-123" data-version="version-123"><span>v1.2.3</span><small>2026-11-12</small></a><a href="#version-122" data-version="version-122"><span>v1.2.2</span><small>2026-10-26</small></a><a href="#version-121" data-version="version-121"><span>v1.2.1</span><small>2026-10-22</small></a><a href="#version-120" data-version="version-120"><span>v1.2.0</span><small>2026-09-29</small></a><a href="#version-111" data-version="version-111"><span>v1.1.1</span><small>2026-07-16</small></a><a href="#version-110" data-version="version-110"><span>v1.1.0</span><small>2026-07-10</small></a></nav>
       <p class="version-search-empty" id="versionSearchEmpty">没有匹配的版本</p>
     </aside>
     <main class="version-main awaiting-selection">
@@ -393,21 +393,75 @@ html { scrollbar-gutter: stable; }
   <div class="summary-strip" id="version-overview">
     <div class="summary-card">
       <div class="summary-label">当前版本</div>
-      <div class="summary-value">v1.2.5</div>
+      <div class="summary-value">v1.2.6</div>
     </div>
     <div class="summary-card">
       <div class="summary-label">本轮更新</div>
-      <div class="summary-value">4<span class="value-sub">组变更</span></div>
+      <div class="summary-value">3<span class="value-sub">组变更</span></div>
     </div>
     <div class="summary-card">
       <div class="summary-label">覆盖板块</div>
-      <div class="summary-value"><span class="value-sub">培育引擎</span></div>
+      <div class="summary-value"><span class="value-sub">线索管理</span></div>
     </div>
   </div>
 
 <section class="version-landing" id="versionLanding"><h2>请选择版本日志</h2><p>从左侧版本快速索引选择版本，查看对应的更新内容。</p></section>
+<div class="version-card" id="version-126">
+  <div class="version-card-header">
+    <div class="version-tag"><span class="v-label">v</span>1.2.6</div>
+    <div class="version-date">2026-11-30</div>
+    <div class="version-status status-current">当前原型版本</div>
+    <a class="release-prototype-button" href="../../../DKLinks.html?prototypeReview=lead-test-drive#dk-prototype" target="_blank" rel="noopener">查看线索列表示例 ↗</a>
+  </div>
+  <div class="version-summary"><strong>主题</strong> · 将 AI 试驾助手的分析结果关联到原线索，供运营导出并抽样核对。<br><strong>范围</strong> · 试驾补充字段回传与保存、线索列表导出、线索详情展示，共 3 组变更。<br><strong>交付状态</strong> · 本地原型已实现模拟回传、Excel 导出和详情展示。实际回传接口待联调。</div>
+  <div class="change-group">
+    <div class="change-group-title">先看诉求，再看规则和验证</div>
+    <div class="release-note">在线索列表打开「演示工具 → 模拟 AI 试驾回传」。样例先收到新结果，再收到重复及旧结果，随后可用「导出数据」取得最新有效值，并在「线索详情 → 拓展信息」核对同一笔结果。</div>
+    <div class="release-links">
+      <a href="DKLinks_功能说明.html#lead-test-drive-spec" target="_blank" rel="noopener">功能与验收 ↗</a>
+      <a href="DKLinks_业务流程.html?release=20261130-test-drive-flow#FLOW-011-overview" target="_blank" rel="noopener">业务流程与开发对接 ↗</a>
+      <a href="../../../../产品方案/AI试驾助手/runtime/联调核对清单.md" target="_blank" rel="noopener">联调用例 ↗</a>
+    </div>
+  </div>
+  <div class="change-group">
+    <div class="change-group-title" id="scope-126">版本范围</div>
+    <div class="release-links"><a href="DKLinks_功能点清单.html?release=v1.2.6#tbl-leads" target="_blank" rel="noopener">查看 v1.2.6 功能点 ↗</a></div>
+    <div class="release-scroll"><table class="release-table">
+      <thead><tr><th>编号 / 类型</th><th>变更与结果</th><th>功能规格 / 验收</th><th>范围索引</th><th>页面交互 / 业务流程</th></tr></thead>
+      <tbody>
+        <tr id="release-126-R1">
+          <td>V126-R1<br>新增</td>
+          <td><strong>接收并保存试驾补充信息</strong><br>按供应商线索 ID 匹配来源线索ID。唯一匹配后保存试驾意向级、小结内容、试驾车辆和试驾门店。重复或迟到的旧结果保留当前值。</td>
+          <td><a href="DKLinks_功能说明.html#lead-test-drive-acceptance" target="_blank" rel="noopener">功能与验收 AC-001 至 AC-003 ↗</a></td>
+          <td><a href="../../../../产品方案/AI试驾助手/outputs/business-scenario-list.md" target="_blank" rel="noopener">SC-001、SC-002 ↗</a></td>
+          <td><a href="../../../../产品方案/AI试驾助手/outputs/system-sequence-interface-verification-matrix.md" target="_blank" rel="noopener">接口核验 ↗</a></td>
+        </tr>
+        <tr id="release-126-R2">
+          <td>V126-R2<br>迭代</td>
+          <td><strong>导出试驾补充字段</strong><br>四项试驾字段纳入现有「列设置」及「导出数据」。按筛选和可见列导出每条线索最新一笔有效结果，供运营线下抽样核对。</td>
+          <td><a href="DKLinks_功能说明.html#lead-test-drive-acceptance" target="_blank" rel="noopener">功能与验收 AC-004 ↗</a></td>
+          <td><a href="../../../../产品方案/AI试驾助手/outputs/business-scenario-list.md" target="_blank" rel="noopener">SC-003 ↗</a></td>
+          <td><a href="../../../DKLinks.html?prototypeReview=lead-test-drive#dk-prototype" target="_blank" rel="noopener">线索列表 ↗</a></td>
+        </tr>
+      </tbody>
+        <tr id="release-126-R3">
+          <td>V126-R3<br>迭代</td>
+          <td><strong>在线索详情查看 AI 试驾结果</strong><br>「拓展信息」顶部新增只读卡片，显示与列表及导出一致的最新有效试驾结果。无有效结果时显示「暂无有效试驾结果」。</td>
+          <td><a href="../../../../产品方案/AI试驾助手/runtime/联调核对清单.md#详情卡片核对" target="_blank" rel="noopener">详情卡片核对 ↗</a></td>
+          <td><a href="#scope-126">本版范围</a></td>
+          <td><a href="../../../DKLinks.html?prototypeReview=lead-test-drive-detail#dk-prototype" target="_blank" rel="noopener">线索详情样例 ↗</a></td>
+        </tr>
+    </table></div>
+  </div>
+  <div class="change-group">
+    <div class="change-group-title">材料同步与验证记录</div>
+    <div class="release-note">四项试驾数据作为独立补充字段保存于 D客连。原有线索等级、意向车系及意向门店沿用现行口径。</div>
+    <p>已在 Chrome 核对模拟回传、筛选、列显隐、详情展示与空态、跨线索切换和 Excel 下载。</p>
+    <p class="release-scope-note">待联调确认真实报文、来源线索 ID 的匹配范围、最新有效结果判定依据和车巴巴实际写入字段。</p>
+  </div>
+</div>
 <div class="version-card" id="version-125">
-<div class="version-card-header"><div class="version-tag"><span class="v-label">v</span>1.2.5</div><div class="version-date">2026-11-24</div><div class="version-status status-current">当前原型版本</div><a class="release-prototype-button" href="../../../DKLinks.html?prototypeReview=sms-rules#dk-prototype" target="_blank" rel="noopener">查看当前原型 ↗</a></div>
+<div class="version-card-header"><div class="version-tag"><span class="v-label">v</span>1.2.5</div><div class="version-date">2026-11-24</div><div class="version-status">历史版本</div><a class="release-prototype-button" href="../../../DKLinks.html?prototypeReview=sms-rules#dk-prototype" target="_blank" rel="noopener">查看当前原型 ↗</a></div>
 <div class="version-summary"><strong>主题</strong> · 按 AI 话单规则或运营导入触发短信，并可追溯实际处理结果。<br><strong>范围</strong> · AI 短信规则、短信模板库、批量导入短信、短信下发记录，共 4 组变更。<br><strong>交付状态</strong> · 本地原型与文档已同步，脚本模拟验证已完成，浏览器实屏验收及真实通道联调待完成。</div>
 <div class="change-group"><div class="change-group-title">先看诉求，再看规则和验证</div><div class="release-note">运营先预览 Excel 名单，同号在确认前被 AI 模拟受理时，提交批次会明确跳过，并可从下发记录回到批次核对。</div><div class="release-links"><a href="../需求说明/DKLinks_短信触达_功能设计.html" target="_blank" rel="noopener">功能设计 ↗</a> <a href="DKLinks_业务流程.html#FLOW-010-overview" target="_blank" rel="noopener">业务流程 ↗</a> <a href="DKLinks_功能说明.html#sms-spec-acceptance" target="_blank" rel="noopener">验收条件 ↗</a></div><p class="release-scope-note">完整字段和规则以功能说明为准。</p></div>
 <div class="change-group"><div class="change-group-title" id="scope-125">版本范围</div><div class="release-links"><a href="DKLinks_功能点清单.html?release=v1.2.5#tbl-sms" target="_blank" rel="noopener">查看 v1.2.5 功能点 ↗</a></div><div class="release-scroll"><table class="release-table"><thead><tr><th>编号 / 类型</th><th>变更与结果</th><th>功能规格 / 验收</th><th>范围索引</th><th>页面交互 / 业务流程</th></tr></thead><tbody><tr id="release-125-R1"><td>V125-R1<br>新增</td><td><strong>AI 短信规则</strong><br>按品牌和线路组合标签、车系 ID 与通话时长；样例话单按首条命中规则模拟判定。<div class="release-prototype-links"><span>打开当前原型：</span><a class="release-prototype-link" href="../../../DKLinks.html?prototypeReview=sms-rules#dk-prototype" target="_blank" rel="noopener">AI 短信规则 ↗</a></div></td><td><a href="DKLinks_功能说明.html#sms-spec-rules" target="_blank" rel="noopener">功能规格 ↗</a> · <a href="DKLinks_功能说明.html#sms-spec-acceptance" target="_blank" rel="noopener">验收 ↗</a></td><td><a href="DKLinks_功能点清单.html?release=v1.2.5#feature-125-1" target="_blank" rel="noopener">本版功能点 ↗</a></td><td><a href="DKLinks_业务流程.html#FLOW-010-flow" target="_blank" rel="noopener">对应流程 ↗</a></td></tr><tr id="release-125-R2"><td>V125-R2<br>新增</td><td><strong>短信模板库</strong><br>按品牌维护固定正文、签名和通道模板编号；停用前核对引用，编辑保留历史版本。<div class="release-prototype-links"><span>打开当前原型：</span><a class="release-prototype-link" href="../../../DKLinks.html?prototypeReview=sms-templates#dk-prototype" target="_blank" rel="noopener">短信模板库 ↗</a></div></td><td><a href="DKLinks_功能说明.html#sms-spec-templates" target="_blank" rel="noopener">功能规格 ↗</a> · <a href="DKLinks_功能说明.html#sms-spec-acceptance" target="_blank" rel="noopener">验收 ↗</a></td><td><a href="DKLinks_功能点清单.html?release=v1.2.5#feature-125-2" target="_blank" rel="noopener">本版功能点 ↗</a></td><td><a href="DKLinks_业务流程.html#FLOW-010-rules" target="_blank" rel="noopener">对应流程 ↗</a></td></tr><tr id="release-125-R3"><td>V125-R3<br>新增</td><td><strong>批量导入短信</strong><br>Excel 名单逐行校验，预览后确认；执行时再核对同号 72 小时和模板版本。<div class="release-prototype-links"><span>打开当前原型：</span><a class="release-prototype-link" href="../../../DKLinks.html?prototypeReview=sms-import#dk-prototype" target="_blank" rel="noopener">批量导入短信 ↗</a></div></td><td><a href="DKLinks_功能说明.html#sms-spec-import" target="_blank" rel="noopener">功能规格 ↗</a> · <a href="DKLinks_功能说明.html#sms-spec-acceptance" target="_blank" rel="noopener">验收 ↗</a></td><td><a href="DKLinks_功能点清单.html?release=v1.2.5#feature-125-3" target="_blank" rel="noopener">本版功能点 ↗</a></td><td><a href="DKLinks_业务流程.html#FLOW-010-flow" target="_blank" rel="noopener">对应流程 ↗</a></td></tr><tr id="release-125-R4"><td>V125-R4<br>新增</td><td><strong>短信下发记录</strong><br>按来源、号码、状态等查询；导入记录回查批次，AI 样例回查拨打详情。<div class="release-prototype-links"><span>打开当前原型：</span><a class="release-prototype-link" href="../../../DKLinks.html?prototypeReview=sms-records#dk-prototype" target="_blank" rel="noopener">短信下发记录 ↗</a></div></td><td><a href="DKLinks_功能说明.html#sms-spec-records" target="_blank" rel="noopener">功能规格 ↗</a> · <a href="DKLinks_功能说明.html#sms-spec-acceptance" target="_blank" rel="noopener">验收 ↗</a></td><td><a href="DKLinks_功能点清单.html?release=v1.2.5#feature-125-4" target="_blank" rel="noopener">本版功能点 ↗</a></td><td><a href="DKLinks_业务流程.html#FLOW-010-acceptance" target="_blank" rel="noopener">对应流程 ↗</a></td></tr></tbody></table></div></div>
@@ -488,7 +542,7 @@ html { scrollbar-gutter: stable; }
   <!-- ═══ Version Timeline ═══ -->
   <div class="timeline-section" id="version-timeline">
     <div class="timeline-title">版本时间线</div>
-    <div class="timeline"><div class="timeline-item"><div class="timeline-dot dot-current"></div><span class="tl-version">v1.2.5</span><span class="tl-date">2026-11-24</span><p class="tl-summary">短信触达的规则、模板、导入及逐条追溯。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.4</span><span class="tl-date">2026-11-18</span><p class="tl-summary">按量付费排期支持供应商达标停发、原传与派生下发追溯、报表来源统计及锁单明细查询。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.3</span><span class="tl-date">2026-11-12</span><p class="tl-summary">线索列表新增批量导入，支持品牌模板、逐行校验与统一接收演示。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.2</span><span class="tl-date">2026-10-26</span><p class="tl-summary">按品牌配置线索列表查询条件和默认列，发布后应用于列表、个人列设置和导出；补齐配置权限与现行文档。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.1</span><span class="tl-date">2026-10-22</span><p class="tl-summary">AI外呼配置与话单、七环节处理进度、人工决定、号码检测与下发映射解耦，以及六份文档同步；原型更新，接口待联调。</p></div>
+    <div class="timeline"><div class="timeline-item"><div class="timeline-dot dot-current"></div><span class="tl-version">v1.2.6</span><span class="tl-date">2026-11-30</span><p class="tl-summary">AI 试驾助手补充信息回传设计，线索列表支持试驾导出，详情支持只读查看。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.5</span><span class="tl-date">2026-11-24</span><p class="tl-summary">短信触达的规则、模板、导入及逐条追溯。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.4</span><span class="tl-date">2026-11-18</span><p class="tl-summary">按量付费排期支持供应商达标停发、原传与派生下发追溯、报表来源统计及锁单明细查询。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.3</span><span class="tl-date">2026-11-12</span><p class="tl-summary">线索列表新增批量导入，支持品牌模板、逐行校验与统一接收演示。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.2</span><span class="tl-date">2026-10-26</span><p class="tl-summary">按品牌配置线索列表查询条件和默认列，发布后应用于列表、个人列设置和导出；补齐配置权限与现行文档。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.1</span><span class="tl-date">2026-10-22</span><p class="tl-summary">AI外呼配置与话单、七环节处理进度、人工决定、号码检测与下发映射解耦，以及六份文档同步；原型更新，接口待联调。</p></div>
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <span class="tl-version">v1.2.0</span>

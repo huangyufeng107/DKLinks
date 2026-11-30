@@ -17,6 +17,17 @@
     { key: 'phoneStatus', name: '号码状态' }, { key: 'time', name: '接收时间' },
     { key: 'action', name: '操作', fixed: true }
   ];
+  var testDriveColumns = [
+    { key: 'testDrive:intent', name: '试驾意向级', type: '单选', field: { key: 'intent' }, testDrive: true },
+    { key: 'testDrive:summary', name: '试驾小结内容', type: '文本', field: { key: 'summary' }, testDrive: true },
+    { key: 'testDrive:vehicle', name: '试驾车辆', type: '文本', field: { key: 'vehicle' }, testDrive: true },
+    { key: 'testDrive:store', name: '试驾门店', type: '文本', field: { key: 'store' }, testDrive: true }
+  ];
+  var testDriveKeys = testDriveColumns.map(function (column) { return column.key; });
+  var testDriveSampleCode = 'LD2026102700101';
+  var earlierTestDrive = { version: 1, intent: 'B', summary: '客户希望了解试驾安排。', vehicle: '轩逸', store: '广州示例 A 店' };
+  var latestTestDrive = { version: 2, intent: 'H', summary: '客户希望周六下午试驾天籁，优先安排在番禺。', vehicle: '天籁', store: '广州示例 B 店' };
+  var currentTestDrive = earlierTestDrive;
   var brandCodes = { '理想汽车': 'LIXIANG', '问界': 'WENJIE', '东风日产': 'DONGFENG_NISSAN', '小鹏': 'XIAOPENG', '比亚迪': 'BYD' };
   var draft = null;
   var pendingDrafts = {};
@@ -126,8 +137,12 @@
     page.querySelector('.search-input-wrapper').style.display = '';
     page.querySelectorAll('.lead-view-extra-filter').forEach(function (el) { el.remove(); });
   }
+  window.getLeadTestDriveResult = function (leadCode) {
+    return leadCode === testDriveSampleCode ? currentTestDrive : null;
+  };
   function fieldValue(row, f) {
-    var code = row.dataset?.leadCode || row.cells[0].textContent.trim();
+    var code = row.dataset?.leadCode || row.cells[0].querySelector('code')?.textContent.trim() || row.cells[0].textContent.trim();
+    if (f.testDrive) return window.getLeadTestDriveResult(code)?.[f.field.key] ?? '—';
     if (f.key === 'policy:schedule') { if (row.dataset?.scheduleName) return row.dataset.scheduleName; var snapshot = window.LeadPolicyEvidence.get(code); return snapshot ? snapshot.scheduleName : '未记录'; }
     var examples = {
       'LD2026051400001': { test_drive_intent: '有意试驾', trade_in_need: '有旧车需置换' },
@@ -173,20 +188,22 @@
       bar.appendChild(wrap);
     });
     var table = document.getElementById('clue-tbody').closest('table'), head = table.tHead.rows[0], body = table.tBodies[0], allColumns = available(brand, 'columns');
-    var extraColumns = allColumns.filter(function (f) { return f.field && config.columns.includes(f.key); });
+    var extraColumns = allColumns.filter(function (f) { return f.field && config.columns.includes(f.key); }).concat(testDriveColumns);
     extraColumns.forEach(function (f) {
-      var th = document.createElement('th'); th.className = 'lead-view-extra-col'; th.textContent = f.name; head.insertBefore(th, head.lastElementChild);
-      Array.from(body.rows).forEach(function (row) { var td = document.createElement('td'); td.className = 'lead-view-extra-col'; td.textContent = fieldValue(row, f); row.insertBefore(td, row.lastElementChild); });
+      var th = document.createElement('th'); th.className = 'lead-view-extra-col'; th.dataset.columnKey = f.key; th.textContent = f.name; head.insertBefore(th, head.lastElementChild);
+      Array.from(body.rows).forEach(function (row) { var td = document.createElement('td'); td.className = 'lead-view-extra-col'; td.dataset.columnKey = f.key; td.textContent = fieldValue(row, f); row.insertBefore(td, row.lastElementChild); });
     });
     var dropdown = document.getElementById('columnSettingsDropdown');
-    dropdown.querySelectorAll('input').forEach(function (box, i) { box.checked = config.columns.includes(baseColumns[i].key); box.closest('label').style.display = config.columns.includes(baseColumns[i].key) ? '' : 'none'; box.removeAttribute('onchange'); box.onchange = leadViewPersonalColumns; });
-    extraColumns.forEach(function (f) { var label = document.createElement('label'); label.className = 'column-settings-item'; var box = document.createElement('input'); box.type = 'checkbox'; box.checked = true; box.onchange = leadViewPersonalColumns; label.appendChild(box); var span = document.createElement('span'); span.className = 'column-settings-item-label'; span.textContent = f.name; label.appendChild(span); dropdown.appendChild(label); });
+    dropdown.querySelectorAll('input').forEach(function (box, i) { box.dataset.columnKey = baseColumns[i].key; box.checked = config.columns.includes(baseColumns[i].key); box.closest('label').style.display = config.columns.includes(baseColumns[i].key) ? '' : 'none'; box.removeAttribute('onchange'); box.onchange = leadViewPersonalColumns; });
+    extraColumns.forEach(function (f) { var label = document.createElement('label'); label.className = 'column-settings-item'; var box = document.createElement('input'); box.type = 'checkbox'; box.dataset.columnKey = f.key; box.checked = !f.testDrive; box.onchange = leadViewPersonalColumns; label.appendChild(box); var span = document.createElement('span'); span.className = 'column-settings-item-label'; span.textContent = f.name; label.appendChild(span); dropdown.appendChild(label); });
     var style = document.getElementById('lead-view-style') || document.createElement('style'); style.id = 'lead-view-style'; document.head.appendChild(style);
     var saved; try { saved = JSON.parse(localStorage.getItem('dkLeadPersonal:' + (brand || 'all'))); } catch (e) {}
-    var visible = saved && Array.isArray(saved.visible) && saved.visible.length === 11 + extraColumns.length ? saved.visible : null;
+    var legacy = saved && Array.isArray(saved.visible) && saved.visible.length === baseColumns.length + extraColumns.length - testDriveColumns.length ? saved.visible : null;
     dropdown.querySelectorAll('input').forEach(function (box, i) {
-      if (!visible || box.disabled) return;
-      box.checked = i < 11 ? (config.columns.includes(baseColumns[i].key) && visible[i]) : visible[i];
+      if (box.disabled || box.closest('label').style.display === 'none') return;
+      var key = box.dataset.columnKey;
+      if (typeof saved?.columns?.[key] === 'boolean') box.checked = saved.columns[key];
+      else if (legacy && !testDriveKeys.includes(key)) box.checked = !!legacy[i];
     });
     leadViewPersonalColumns();
     filterClueList(preservePage === true);
@@ -200,12 +217,27 @@
     for (var i = 0; i < 10; i++) if (!visible[i]) css += '#leadListTable th:nth-child(' + (i + 1) + '),#leadListTable td:nth-child(' + (i + 1) + '){display:none}\n';
     for (var j = 0; j < extraCount; j++) if (!visible[11 + j]) css += '#leadListTable th:nth-child(' + (11 + j) + '),#leadListTable td:nth-child(' + (11 + j) + '){display:none}\n';
     style.textContent = css;
-    try { localStorage.setItem('dkLeadPersonal:' + (brand || 'all'), JSON.stringify({ visible: visible })); } catch (e) {}
+    try { localStorage.setItem('dkLeadPersonal:' + (brand || 'all'), JSON.stringify({ columns: Object.fromEntries(boxes.map(function (box) { return [box.dataset.columnKey, box.checked]; })) })); } catch (e) {}
   };
   window.toggleColumnSettings = function () {
     var dropdown = document.getElementById('columnSettingsDropdown');
-    if (dropdown) dropdown.classList.toggle('show');
+    if (!dropdown || !dropdown.classList.toggle('show')) return;
+    var anchor = dropdown.previousElementSibling.getBoundingClientRect();
+    var roomBelow = window.innerHeight - anchor.bottom - 16;
+    var fixedHeaderBottom = document.querySelector('#mainApp .header')?.getBoundingClientRect().bottom || 0;
+    var roomAbove = anchor.top - fixedHeaderBottom - 16;
+    var openAbove = roomBelow < 220 && roomAbove > roomBelow;
+    dropdown.style.right = Math.max(8, window.innerWidth - anchor.right) + 'px';
+    dropdown.style.top = openAbove ? 'auto' : (anchor.bottom + 8) + 'px';
+    dropdown.style.bottom = openAbove ? (window.innerHeight - anchor.top + 8) + 'px' : 'auto';
+    dropdown.style.maxHeight = Math.max(0, openAbove ? roomAbove : roomBelow) + 'px';
   };
+  document.addEventListener('keydown', function (event) {
+    var dropdown = document.getElementById('columnSettingsDropdown');
+    if (event.key !== 'Escape' || !dropdown?.classList.contains('show')) return;
+    dropdown.classList.remove('show');
+    dropdown.previousElementSibling.focus();
+  });
   window.getLeadViewFilterPredicate = function () {
     var inputs = Array.from(document.querySelectorAll('#page-leads .lead-view-extra-filter input,#page-leads .lead-view-extra-filter select'));
     var brand = document.getElementById('leadListBrand')?.value || '';
@@ -246,7 +278,10 @@
         if (item.i === 1) {
           out.push((cell.querySelector('strong') || cell).textContent.trim());
           var phone = cell.querySelector('div:last-child'); out.push(phone ? phone.textContent.trim() : '');
-        } else out.push(cell ? cell.textContent.trim() : '');
+        } else {
+          var value = cell ? cell.textContent.trim() : '';
+          out.push(testDriveKeys.includes(item.th.dataset.columnKey) && value === '—' ? '' : value);
+        }
         return out;
       }, []));
     });
@@ -257,6 +292,18 @@
     showToast('已导出 ' + (data.length - 1) + ' 条线索', 'success');
   };
   document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('runLeadTestDriveDemo').addEventListener('click', function () {
+      [latestTestDrive, latestTestDrive, earlierTestDrive].forEach(function (result) {
+        if (result.version > currentTestDrive.version) currentTestDrive = result;
+      });
+      leadViewApplyList(true);
+      document.querySelectorAll('#columnSettingsDropdown input').forEach(function (box) {
+        if (testDriveKeys.includes(box.dataset.columnKey)) box.checked = true;
+      });
+      leadViewPersonalColumns();
+      this.closest('details').open = false;
+      showToast('已模拟新结果、重复与旧回传。样例 ' + testDriveSampleCode + ' 保留最新有效结果', 'success');
+    });
     syncConfigEntry();
     leadViewSelectConfig(); leadViewApplyList();
     document.getElementById('leadListBrand').addEventListener('change', function () { document.getElementById('leadViewConfigBrand').value = this.value; });

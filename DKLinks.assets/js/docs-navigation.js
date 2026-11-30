@@ -9,13 +9,22 @@
     tab.click();
     return true;
   }
+  function openTestDriveReview(review) {
+    if (!['lead-test-drive', 'lead-test-drive-detail'].includes(review)) return false;
+    openAllLeadList();
+    const leadCode = 'LD2026102700101';
+    document.getElementById('leadListKeyword').value = leadCode;
+    filterClueList();
+    if (review === 'lead-test-drive-detail' && openLeadDetailById(leadCode)) switchLeadTab('extended', true);
+    return true;
+  }
   document.addEventListener('DOMContentLoaded', () => {
     const login = document.getElementById('loginPage');
     const app = document.getElementById('mainApp');
     if (!login || !app) return;
     const review = new URLSearchParams(window.location.search).get('prototypeReview');
     const isPrototypeView = !location.hash || location.hash === '#dk-prototype';
-    if (review && isPrototypeView && (openSmsReview(review) || (typeof openSupplierGoalReview === 'function' && openSupplierGoalReview(review)))) {
+    if (review && isPrototypeView && (openSmsReview(review) || openTestDriveReview(review) || (typeof openSupplierGoalReview === 'function' && openSupplierGoalReview(review)))) {
       login.style.display = 'none';
       app.classList.add('active');
       return;
@@ -28,13 +37,13 @@
 
   const tabs = [
     ['prototype', '产品原型', './DKLinks.html'],
-    ['requirements', '需求说明', 'DKLinks.assets/docs/需求说明/index.html?v=20261124-sms-v125'],
-    ['system-blueprint', '技术参考 · 系统蓝图', 'DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261124-sms-v125'],
-    ['function-doc', '功能说明', 'DKLinks.assets/docs/核心文档/DKLinks_功能说明.html?v=20261124-sms-v125'],
-    ['interaction', '页面交互图', 'DKLinks.assets/docs/核心文档/DKLinks_页面交互图.html?v=20261118-lead-ops-docs'],
-    ['business-flow', '业务流程', 'DKLinks.assets/docs/核心文档/DKLinks_业务流程.html?v=20261124-sms-v125'],
-    ['feature-list', '功能点清单', 'DKLinks.assets/docs/核心文档/DKLinks_功能点清单.html?v=20261124-sms-v125'],
-    ['version-log', '版本日志', 'DKLinks.assets/docs/核心文档/DKLinks_版本日志.html?v=20261124-sms-v125']
+    ['requirements', '需求说明', 'DKLinks.assets/docs/需求说明/index.html?v=20261130-v126-docs'],
+    ['system-blueprint', '技术参考 · 系统蓝图', 'DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261130-v126-docs'],
+    ['function-doc', '功能说明', 'DKLinks.assets/docs/核心文档/DKLinks_功能说明.html?v=20261130-v126-docs'],
+    ['interaction', '页面交互图', 'DKLinks.assets/docs/核心文档/DKLinks_页面交互图.html?v=20261130-v126-docs'],
+    ['business-flow', '业务流程', 'DKLinks.assets/docs/核心文档/DKLinks_业务流程.html?v=20261130-v126-docs'],
+    ['feature-list', '功能点清单', 'DKLinks.assets/docs/核心文档/DKLinks_功能点清单.html?v=20261130-v126-docs'],
+    ['version-log', '版本日志', 'DKLinks.assets/docs/核心文档/DKLinks_版本日志.html?v=20261130-v126-docs']
   ];
   const primaryTabs = ['prototype', 'function-doc', 'business-flow', 'version-log'];
   const primaryTabFor = {

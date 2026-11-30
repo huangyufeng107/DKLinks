@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="DKLinks.assets/css/app.css?v=20261118-lead-ops">
+<link rel="stylesheet" href="DKLinks.assets/css/app.css?v=20261130-test-drive-detail">
 <link rel="stylesheet" href="DKLinks.assets/css/lead-import.css?v=20261112-3">
 <link rel="stylesheet" href="DKLinks.assets/css/sms-rules.css?v=20261124-sms-records">
 <link rel="stylesheet" href="DKLinks.assets/css/docs-navigation.css?v=20261020-modal-offset">
-<script defer src="DKLinks.assets/js/docs-navigation.js?v=20261124-sms-v125"></script>
+<script defer src="DKLinks.assets/js/docs-navigation.js?v=20261130-v126-docs"></script>
 <style>
 /* ===== 锁单排查（局部样式） ===== */
 .lock-rule-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; margin: 0 3px 3px 0; border-radius: 5px; background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 700; }
@@ -2217,7 +2217,7 @@ X-Signature = HmacSHA256(
           <div class="lead-list-page-actions">
             <button class="btn btn-secondary" type="button" onclick="openLeadRuleHits()">规则命中记录</button>
             <button class="btn btn-secondary" type="button" onclick="openSupplierDispatchLogs()">下发日志</button>
-            <details class="lead-list-demo-menu"><summary>演示工具</summary><button id="openSupplierDispatchDemo" class="btn btn-secondary btn-sm" type="button">补充下发样例</button></details>
+            <details class="lead-list-demo-menu"><summary>演示工具</summary><div class="lead-list-demo-options"><button id="openSupplierDispatchDemo" class="btn btn-secondary btn-sm" type="button">补充下发样例</button><button id="runLeadTestDriveDemo" class="btn btn-secondary btn-sm" type="button">模拟 AI 试驾回传</button></div></details>
             <button class="btn btn-secondary" type="button" id="openLeadImport">批量导入</button>
             <button class="btn btn-secondary" type="button" onclick="exportClueData()">导出数据</button>
           </div>
@@ -2357,8 +2357,9 @@ X-Signature = HmacSHA256(
                   <th>线索状态</th>
                   <th>号码状态</th>
                   <th>接收时间</th>
-                  <th>操作
-                    <div class="column-settings-th-wrapper" style="position:relative;float:right;margin-left:8px;">
+                  <th>
+                    <div class="column-settings-th-wrapper">
+                      <span>操作</span>
                       <button class="column-settings-th-btn" onclick="toggleColumnSettings()" title="列设置">⚙ 列设置</button>
                       <div class="column-settings-dropdown" id="columnSettingsDropdown">
                         <div class="column-settings-dropdown-header">显示列</div>
@@ -2778,6 +2779,28 @@ X-Signature = HmacSHA256(
       </div>
 
       <div id="leadTab-extended" class="lead-tab-panel" role="tabpanel" aria-labelledby="leadDetailTab-extended" aria-hidden="true" style="display:none;">
+        <section class="detail-section" aria-labelledby="leadTestDriveTitle">
+          <h3 class="detail-title" id="leadTestDriveTitle">AI 试驾助手</h3>
+          <p class="lead-test-drive-empty" id="leadTestDriveEmpty">暂无有效试驾结果</p>
+          <div class="detail-grid" id="leadTestDriveFields" hidden>
+            <div class="detail-item">
+              <div class="detail-label">试驾意向级</div>
+              <div class="detail-value" id="leadTestDriveIntent">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">试驾车辆</div>
+              <div class="detail-value" id="leadTestDriveVehicle">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">试驾门店</div>
+              <div class="detail-value" id="leadTestDriveStore">—</div>
+            </div>
+            <div class="detail-item lead-test-drive-summary">
+              <div class="detail-label">试驾小结内容</div>
+              <div class="detail-value" id="leadTestDriveSummary">—</div>
+            </div>
+          </div>
+        </section>
         <div class="detail-section">
           <div class="detail-title" id="extendedInfoBrandTitle">品牌拓展字段</div>
           <div class="detail-grid" id="extendedInfoFields">
@@ -6072,12 +6095,12 @@ X-Signature = HmacSHA256(
         <p style="margin:4px 0 0; font-size:12px; color:#94a3b8;">系统边界、接口责任与实施验收</p>
       </div>
       <div style="display:flex; gap:10px; align-items:center;">
-        <button type="button" style="color:#93c5fd; border:1px solid #3b82f6; background:rgba(37,99,235,0.25); padding:6px 14px; font-size:12px; font-weight:600; border-radius:4px; cursor:pointer;" onclick="window.open('DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261119-capability-map', '_blank')">在新窗口打开系统蓝图 ↗</button>
+        <button type="button" style="color:#93c5fd; border:1px solid #3b82f6; background:rgba(37,99,235,0.25); padding:6px 14px; font-size:12px; font-weight:600; border-radius:4px; cursor:pointer;" onclick="window.open('DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261130-v126-docs', '_blank')">在新窗口打开系统蓝图 ↗</button>
         <button type="button" style="background:none; border:none; color:#94a3b8; font-size:22px; cursor:pointer; line-height:1; display:flex; align-items:center; justify-content:center;" onclick="closeDispatchTechSpecModal()">✕</button>
       </div>
     </header>
     <div class="modal-body" style="flex:1; padding:0; overflow:hidden; background:#f8fafc; max-height:none;">
-      <iframe src="DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261119-capability-map" title="系统蓝图" allowfullscreen style="width:100%; height:100%; border:none; display:block;"></iframe>
+      <iframe src="DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261130-v126-docs" title="系统蓝图" allowfullscreen style="width:100%; height:100%; border:none; display:block;"></iframe>
     </div>
     <footer class="modal-footer" style="padding:12px 24px; background:#f8fafc; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end; align-items:center; flex-shrink:0;">
       <button type="button" class="btn btn-primary" style="height:32px; padding:0 20px; font-size:13px;" onclick="closeDispatchTechSpecModal()">完成查阅，返回列表</button>
@@ -6485,7 +6508,7 @@ X-Signature = HmacSHA256(
 <script src="DKLinks.assets/js/supplier-dispatch-logs.js?v=20261118-lead-ops"></script>
 <script src="DKLinks.assets/js/schedule-supplier-goals.js?v=lock-entry-link"></script>
 <script src="DKLinks.assets/js/lead-policy-evidence.js?v=20261104-brand-manual-demo"></script>
-<script src="DKLinks.assets/js/custom-fields.js?v=20261118-lead-ops"></script>
+<script src="DKLinks.assets/js/custom-fields.js?v=20261130-test-drive-detail"></script>
 <script src="DKLinks.assets/js/ai-call-records.js?v=20261124-sms-review"></script>
 <script src="DKLinks.assets/js/lead-trace.js?v=20261118-lead-ops"></script>
 <script src="DKLinks.assets/js/manual-dispatch-review.js?v=20261118-lead-ops"></script>
@@ -6497,7 +6520,7 @@ X-Signature = HmacSHA256(
 <script src="DKLinks.assets/js/outbound-config-tabs.js?v=20261022-four-tabs"></script>
 <script src="DKLinks.assets/js/outbound-flow-walkthrough.js?v=20261021-nissan-flow-data"></script>
 <script src="DKLinks.assets/js/lead-intercept-smartcode.js?v=20261027-regression-close"></script>
-<script src="DKLinks.assets/js/lead-view-config.js?v=20261118-lead-ops"></script>
+<script src="DKLinks.assets/js/lead-view-config.js?v=20261130-test-drive-detail"></script>
 <script defer src="DKLinks.assets/js/lead-import.js?v=20261112-2"></script>
 <script src="DKLinks.assets/js/schedule-policy.js?v=20261116-brand-readonly"></script>
 

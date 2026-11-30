@@ -66,6 +66,7 @@ html { scrollbar-gutter: stable; }
   .scene-detail-body{padding-inline:15px}
 }
 @media(max-width:420px){.outline-nav{grid-template-columns:1fr}}
+#FLOW-011-flow .scenario-diagram { width: 100%; max-width: 1120px; min-width: 960px; height: auto; margin-inline: auto; }
 </style>
 <link rel="stylesheet" href="../../css/document-hero.css?v=20261023-blueprint-match">
 <link rel="stylesheet" href="../../css/docs-sidebar-controls.css?v=20261023-sidebar-controls">
@@ -91,6 +92,7 @@ html { scrollbar-gutter: stable; }
 <a href="#FLOW-008-overview" data-scene-link="FLOW-008"><span class="nav-code">FLOW-008</span><span class="scene-name">锁单自动排查与人工改判</span><span class="scene-state">异常锁单核实</span></a>
 <a href="#FLOW-009-overview" data-scene-link="FLOW-009"><span class="nav-code">FLOW-009</span><span class="scene-name">投放效果复盘与问题定位</span><span class="scene-state">报表与达标追溯</span></a>
 <a href="#FLOW-010-overview" data-scene-link="FLOW-010"><span class="nav-code">FLOW-010</span><span class="scene-name">短信触达与结果追溯</span><span class="scene-state">AI 话单与批量导入</span></a>
+<a href="#FLOW-011-overview" data-scene-link="FLOW-011"><span class="nav-code">FLOW-011</span><span class="scene-name">AI 试驾助手回传与核对</span><span class="scene-state">跨系统对接</span></a>
 </nav>
       <p class="nav-hint">左侧切换业务场景，右侧目录定位本场景的流程、规则和验收。</p>
     </aside>
@@ -1168,6 +1170,106 @@ html { scrollbar-gutter: stable; }
 <details class="card scene-detail" id="FLOW-009-boundary"><summary>原型与联调边界</summary><div class="scene-detail-body"><p class="lead">当前报表与明细主要展示演示资料，工作台指标也不是正式在线统计。实际查询、报表口径、费用关联与导出范围仍需确认；本图不新增自动扣费、结算审批、成交回传或原型没有的跨页自动钻取。</p><p class="scene-related">功能对照：<a href="DKLinks_功能说明.html#tab-panel-0" data-docs-crosslink="function-doc" data-docs-anchor="tab-panel-0">工作台</a> · <a href="DKLinks_功能说明.html#tab-panel-7" data-docs-crosslink="function-doc" data-docs-anchor="tab-panel-7">排期与报表</a> · <a href="DKLinks_功能说明.html#tab-panel-11" data-docs-crosslink="function-doc" data-docs-anchor="tab-panel-11">线索列表</a> · <a href="DKLinks_功能说明.html#tab-panel-aicalls" data-docs-crosslink="function-doc" data-docs-anchor="tab-panel-aicalls">AI 外呼话单</a></p></div></details>
 </div>
 <div class="scene-content" data-scene-content="FLOW-010" hidden><section class="card" id="FLOW-010-overview"><h2>场景 · 触达一位客户，并能查到发送依据</h2><p class="scene-entry"><strong>操作入口</strong>　培育引擎 → 短信触达／AI 外呼话单</p><p class="lead">AI 最终话单触发规则判断；运营确认名单后触发导入执行。两个入口使用同一套模板能力和同号 72 小时限制。</p></section><section class="card" id="FLOW-010-flow"><h2>处理流程</h2><div class="table-wrap"><table><thead><tr><th scope="col">来源</th><th scope="col">进入处理</th><th scope="col">结果</th></tr></thead><tbody><tr><td>AI 外呼</td><td>收到最终单次话单 → 判重 → 匹配首条启用规则 → 核对模板及手机号</td><td>没有命中在话单留存判定；明确不发送或被拦截则记录原因。</td></tr><tr><td>批量导入</td><td>选品牌与模板 → 上传 Excel → 校验预览 → 确认 → 再查模板和手机号</td><td>校验失败保留批次明细；确认后通过的记录才继续。</td></tr><tr><td>共用处理</td><td>按规范化手机号查询 72 小时 → 放行才提交通道 → 核对受理及送达</td><td>明确受理开始计时；待核对时暂停同号再次提交；按来源保留模板内容及证据。</td></tr></tbody></table></div></section><section class="card" id="FLOW-010-rules"><h2>关键规则</h2><ul><li>组合规则按品牌及线路隔离，同线路只执行首条命中的启用规则；拦截后不换模板重试。</li><li>跨品牌、跨触发入口共用 72 小时窗口。到达整 72 小时方可重新判断。</li><li>模板以品牌为范围。预览后模板变化需重新校验；历史记录读取当时版本。</li></ul></section><section class="card" id="FLOW-010-acceptance"><h2>验收清单</h2><ol><li>打开 AI 外呼样例 DEMO-SMS-CALL-001，模拟回传并再次回传，核对记录只生成一次。</li><li>加载导入样例，预览后模拟 AI 受理，再确认；核对被拦截行及批次返回。</li><li>从下发详情查到 AI 通话或导入明细；切换状态和日期查询，核对列表。</li></ol><p>当前为本地原型。真实话单接入、品牌权限校验、短信通道受理与送达、服务端持久化及跨入口并发控制待实施与联调。</p><p><a href="DKLinks_功能说明.html#tab-panel-sms" data-docs-crosslink="function-doc" data-docs-anchor="tab-panel-sms">查看短信触达功能说明</a></p></section></div>
+<div class="scene-content" data-scene-content="FLOW-011" hidden>
+<section class="card" id="FLOW-011-overview">
+  <h2>AI 试驾助手回传与核对</h2>
+  <p class="lead">AI 试驾助手完成分析后直接向 D客连 回传。D客连 使用供应商线索 ID 关联已入库原线索，只保存最新一笔有效的试驾补充信息。运营可查看线索详情，或沿用线索列表导出抽样核对。</p>
+  <p class="scene-related"><a href="../../../DKLinks.html?prototypeReview=lead-test-drive-detail#dk-prototype" target="_blank" rel="noopener">查看详情样例 ↗</a> · <a href="../../../DKLinks.html?prototypeReview=lead-test-drive#dk-prototype" target="_blank" rel="noopener">查看列表样例 ↗</a> · <a href="DKLinks_版本日志.html#version-126" target="_blank" rel="noopener">查看 v1.2.6 ↗</a></p>
+</section>
+<article class="card" id="FLOW-011-flow">
+  <h2>跨系统处理流程</h2>
+  <p class="lead">车巴巴沿用既有线索同步。试驾补充字段由 AI 试驾助手直接写回 D客连，并保留在 D客连。</p>
+  <div class="diagram-wrap" tabindex="0" role="region" aria-label="AI 试驾助手对接泳道图，可横向滚动">
+<svg class="scenario-diagram" width="1120" height="552" viewBox="0 0 1120 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="test-drive-flow-title test-drive-flow-desc">
+  <title id="test-drive-flow-title">AI 试驾助手回传与 D客连 使用流程</title>
+  <desc id="test-drive-flow-desc">助手直接回传四项结果。D客连 核对原线索唯一匹配和结果新旧有效性，按条件写入独立字段。异常和重送保留当前值，处理回执契约待联调。运营按需查看详情或导出核对。</desc>
+  <defs><marker id="test-drive-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker></defs>
+  <rect x="12" y="12" width="256" height="528" rx="12" fill="#f8fafc" stroke="#dbe4f0"/>
+  <rect x="280" y="12" width="556" height="528" rx="12" fill="#f8fafc" stroke="#dbe4f0"/>
+  <rect x="848" y="12" width="260" height="528" rx="12" fill="#f8fafc" stroke="#dbe4f0"/>
+  <text class="scene-node-title" x="140" y="42" text-anchor="middle">AI 试驾助手</text>
+  <text class="scene-node-title" x="558" y="42" text-anchor="middle">D客连</text>
+  <text class="scene-node-title" x="978" y="42" text-anchor="middle">运营</text>
+<path class="scene-edge" d="M244 120H315" marker-end="url(#test-drive-flow-arrow)"/>
+<path class="scene-edge" d="M452 157V203" marker-end="url(#test-drive-flow-arrow)"/>
+<path class="scene-edge" d="M585 240H623" marker-end="url(#test-drive-flow-arrow)"/>
+<path class="scene-edge" d="M452 277V323" marker-end="url(#test-drive-flow-arrow)"/>
+<text class="scene-edge-label" x="504" y="305" text-anchor="middle">唯一匹配</text>
+<path class="scene-edge" d="M585 360H623" marker-end="url(#test-drive-flow-arrow)"/>
+<path class="scene-edge" d="M452 397V443" marker-end="url(#test-drive-flow-arrow)"/>
+<text class="scene-edge-label" x="512" y="425" text-anchor="middle">有效且更新</text>
+<path class="scene-edge" d="M319 482H244" marker-end="url(#test-drive-flow-arrow)"/>
+<path class="scene-edge" d="M585 482H869" marker-end="url(#test-drive-flow-arrow)"/>
+<text class="scene-edge-label" x="726" y="470" text-anchor="middle">按需读取当前结果</text>
+<g class="scene-node scene-node-main"><rect x="36" y="83" width="208" height="74" rx="9"/>
+<text class="scene-node-title" x="140.0" y="108" text-anchor="middle">完成客户试驾分析</text>
+<text class="scene-node-sub" x="140.0" y="129" text-anchor="middle">直传供应商线索 ID</text>
+<text class="scene-node-sub" x="140.0" y="146" text-anchor="middle">及四项试驾数据</text>
+</g>
+<g class="scene-node scene-node-main"><rect x="319" y="83" width="266" height="74" rx="9"/>
+<text class="scene-node-title" x="452.0" y="108" text-anchor="middle">接收试驾补充字段回传</text>
+<text class="scene-node-sub" x="452.0" y="129" text-anchor="middle">接口由 D客连 提供</text>
+<text class="scene-node-sub" x="452.0" y="146" text-anchor="middle">认证、报文及响应待联调</text>
+</g>
+<g class="scene-node scene-node-main"><rect x="319" y="203" width="266" height="74" rx="9"/>
+<text class="scene-node-title" x="452.0" y="228" text-anchor="middle">能否唯一定位原线索？</text>
+<text class="scene-node-sub" x="452.0" y="249" text-anchor="middle">供应商线索 ID 对应来源线索ID</text>
+</g>
+<g class="scene-node scene-node-warn"><rect x="623" y="203" width="195" height="74" rx="9"/>
+<text class="scene-node-title" x="720.5" y="228" text-anchor="middle">查不到或匹配多条</text>
+<text class="scene-node-sub" x="720.5" y="249" text-anchor="middle">不修改线索，按约定反馈</text>
+</g>
+<g class="scene-node scene-node-main"><rect x="319" y="323" width="266" height="74" rx="9"/>
+<text class="scene-node-title" x="452.0" y="348" text-anchor="middle">可作为最新有效结果？</text>
+<text class="scene-node-sub" x="452.0" y="369" text-anchor="middle">按联调确认的依据判定</text>
+</g>
+<g class="scene-node scene-node-warn"><rect x="623" y="323" width="195" height="74" rx="9"/>
+<text class="scene-node-title" x="720.5" y="348" text-anchor="middle">重复、旧结果或无效</text>
+<text class="scene-node-sub" x="720.5" y="369" text-anchor="middle">保留当前值，按约定反馈</text>
+</g>
+<g class="scene-node scene-node-ok"><rect x="319" y="443" width="266" height="78" rx="9"/>
+<text class="scene-node-title" x="452.0" y="468" text-anchor="middle">保存四项试驾补充字段</text>
+<text class="scene-node-sub" x="452.0" y="489" text-anchor="middle">只更新 D客连</text>
+<text class="scene-node-sub" x="452.0" y="506" text-anchor="middle">供详情、列表及导出共用</text>
+</g>
+<g class="scene-node scene-node-main"><rect x="36" y="443" width="208" height="65" rx="9"/>
+<text class="scene-node-title" x="140.0" y="468" text-anchor="middle">接收处理回执</text>
+<text class="scene-node-sub" x="140.0" y="489" text-anchor="middle">具体时点及返回码待联调</text>
+</g>
+<g class="scene-node scene-node-ok"><rect x="869" y="443" width="213" height="78" rx="9"/>
+<text class="scene-node-title" x="975.5" y="468" text-anchor="middle">查看或抽样核对</text>
+<text class="scene-node-sub" x="975.5" y="489" text-anchor="middle">详情 → 拓展信息</text>
+<text class="scene-node-sub" x="975.5" y="506" text-anchor="middle">列表 → 导出数据</text>
+</g>
+</svg>
+  </div>
+</article>
+<section class="card" id="FLOW-011-interface">
+  <h2>接口与功能对接</h2>
+  <div class="reading-table"><table class="tables">
+    <thead><tr><th scope="col">交互</th><th scope="col">数据与责任</th><th scope="col">联调确认</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">助手 → D客连</th><td>助手完成分析后调用 D客连 的「线索补充字段回传」接口。提交供应商线索 ID、试驾意向级（H/A/B/C）、试驾小结内容、试驾车辆、试驾门店。</td><td>提供脱敏请求和响应样例。明确接口地址、认证、参数名和类型、必填、空值语义、车辆与门店标识及映射。</td></tr>
+      <tr><th scope="row">D客连 关联并保存</th><td>供应商线索 ID 匹配现有「来源线索ID」。唯一匹配且本次结果为最新有效值时，更新这条线索的四项独立试驾补充字段。沿用既有线索等级、意向车系和意向门店口径。</td><td>确认来源范围及如何识别原供应商，确认结果唯一标识、新旧判定依据、有效性规则和并发写入方式。核对车巴巴实际写入列。</td></tr>
+      <tr><th scope="row">D客连 → 助手</th><td>按处理结论反馈。未找到原线索或匹配多条时不写入。重复、迟到旧结果或无效结果时保留当前值。</td><td>确认接受、忽略和失败如何区分，确定回执时点、返回码、哪些情形可重试，以及原线索晚到后的处理。</td></tr>
+      <tr><th scope="row">D客连 → 运营</th><td>「线索详情 → 拓展信息」展示只读卡片。「线索列表 → 列设置／导出数据」沿用筛选、可见列及字段权限。详情、列表和 Excel 以同一笔最新有效结果为准。</td><td>核对无结果空态、权限范围及页面和文件一致性。</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="card" id="FLOW-011-acceptance">
+  <h2>联调验收</h2>
+  <div class="reading-table"><table class="tables">
+    <thead><tr><th scope="col">测试场景</th><th scope="col">预期结果</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">唯一匹配并收到有效新结果</th><td>仅该线索的四项补充字段更新。详情、列表及 Excel 值一致，线索中心不接收本次补充字段。</td></tr>
+      <tr><th scope="row">未入库、无匹配或同一范围内多条匹配</th><td>线索数据保持原值。按联调确认的回执和补偿规则核对。</td></tr>
+      <tr><th scope="row">重复、迟到旧结果或无效结果</th><td>已保存的最新有效结果保持原值。Excel 每条线索只导出一笔当前结果。</td></tr>
+      <tr><th scope="row">并发或车巴巴同步</th><td>确认新旧回传并发时不会倒退到旧结果，并检查车巴巴写入列是否与四项试驾补充字段重叠。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="scene-related"><a href="../../../../产品方案/AI试驾助手/outputs/system-sequence-interface-verification-matrix.md" target="_blank" rel="noopener">接口核验矩阵 ↗</a> · <a href="../../../../产品方案/AI试驾助手/runtime/联调核对清单.md" target="_blank" rel="noopener">联调样例与用例 ↗</a></p>
+</section>
+</div>
     </main>
     <aside class="outline" id="scene-outline">
   <div class="panel-title"><h2>本场景目录 <span class="panel-count" id="outline-count">12项</span></h2><button class="panel-toggle" type="button" id="outline-collapse" aria-label="收起本场景目录">收起</button></div>
@@ -1247,6 +1349,7 @@ html { scrollbar-gutter: stable; }
   <a href="#FLOW-009-boundary">原型与联调边界</a>
 </nav>
 <nav class="outline-nav scene-outline" data-outline="FLOW-010" aria-label="FLOW-010 场景目录" hidden><a href="#FLOW-010-overview">场景与前后变化</a><a href="#FLOW-010-flow">处理流程</a><a href="#FLOW-010-rules">关键规则</a><a href="#FLOW-010-acceptance">验收清单</a></nav>
+<nav class="outline-nav scene-outline" data-outline="FLOW-011" aria-label="FLOW-011 场景目录" hidden><a href="#FLOW-011-overview">场景说明</a><a href="#FLOW-011-flow">跨系统处理流程</a><a href="#FLOW-011-interface">接口与功能对接</a><a href="#FLOW-011-acceptance">联调验收</a></nav>
 </aside>
     <button class="panel-reopen panel-reopen-left" type="button" id="sidebar-reopen" aria-label="展开业务场景目录">≡ 展开业务场景</button>
     <button class="panel-reopen panel-reopen-right" type="button" id="outline-reopen" aria-label="展开本场景目录">展开本场景目录</button>

@@ -746,6 +746,15 @@
     .lead-detail-filter-extra-actions { justify-content: flex-start; }
   }
 
+  #leadListTable .column-settings-th-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: nowrap;
+    width: max-content;
+    min-width: 100%;
+  }
   .column-settings-th-btn {
     display: inline-flex;
     align-items: center;
@@ -776,6 +785,11 @@
     animation: fadeIn .15s ease;
   }
   .column-settings-dropdown.show { display: block; }
+  #columnSettingsDropdown {
+    position: fixed;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   .column-settings-dropdown-header {
     padding: 8px 16px 10px;
     font-size: 12px;
@@ -1284,10 +1298,9 @@
     margin: 0 !important;
     gap: 8px;
     overflow-x: auto;
-    border-radius: 8px 8px 0 0;
-    background: #fff;
-    border-top: 0;
-    border-bottom: 1px solid #e6edf5;
+    border-radius: 0;
+    background: transparent;
+    border: 0;
   }
   #page-leads .lead-status-tabs .tab-btn {
     display: inline-flex;
@@ -3100,6 +3113,10 @@
 #page-lead-detail .detail-title { margin: 0; padding: 13px 16px; border-bottom: 1px solid #e4eaf3; background: #f7f9fc; font-size: 14px; }
 #page-lead-detail .detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; padding: 20px 16px; }
 #page-lead-detail .detail-item { min-width: 0; }
+#page-lead-detail #leadTestDriveFields[hidden] { display: none; }
+#page-lead-detail .lead-test-drive-empty { margin: 0; padding: 16px; color: var(--gray-500); }
+#page-lead-detail .lead-test-drive-summary { grid-column: 1 / -1; }
+#page-lead-detail .lead-test-drive-summary .detail-value { white-space: pre-wrap; }
 #page-lead-detail .detail-value { overflow-wrap: anywhere; line-height: 1.55; }
 #page-lead-detail #leadPreScorePayload { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px 14px; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.6; }
 #page-lead-detail .lead-trace-overview { padding: 18px 20px; border: 1px solid #bed4ff; border-radius: 9px; background: #f5f8ff; }
@@ -3651,11 +3668,24 @@
 /* 日常线索查询与处理 */
 #page-leads .lead-list-demo-menu { position:relative; color:var(--gray-600); }
 #page-leads .lead-list-demo-menu summary { cursor:pointer; padding:6px 8px; font-size:12px; }
-#page-leads .lead-list-demo-menu .btn { position:absolute; right:0; top:100%; z-index:4; white-space:nowrap; }
+#page-leads .lead-list-demo-options {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 4;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+#page-leads .lead-list-demo-options .btn { white-space: nowrap; }
 #supplierDispatchDemo.lead-list-sample-dialog { position:fixed; inset:0; width:min(920px, calc(100% - 32px)); max-height:85vh; margin:auto; padding:24px; border:1px solid #dbe5f1; border-radius:12px; overflow:auto; }
 #supplierDispatchDemo::backdrop { background:rgba(16,30,50,.45); }
-#page-leads .lead-list-status-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-right:16px; background:var(--gray-50); border-bottom:1px solid var(--gray-200); }
-#page-leads .lead-list-status-bar .lead-status-tabs { min-width:0; flex-wrap:wrap; border-bottom:0; }
+#page-leads .lead-list-status-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-right:16px; background:#fff; border-radius:8px 8px 0 0; border-bottom:1px solid var(--gray-200); }
+#page-leads .lead-list-status-bar .lead-status-tabs { min-width:0; flex-wrap:wrap; }
 #page-leads .lead-stop-shortcut { white-space:nowrap; }
 #page-leads .lead-stop-shortcut[aria-pressed="true"] { color:#174eb2; border-color:#99b7ef; background:#edf4ff; }
 #page-leads .lead-active-filters { display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; }
@@ -3679,3 +3709,12 @@
 #page-leads .lead-list-scope { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; padding:10px 16px; color:#274568; }
 #page-leads .lead-list-scope[hidden], #leadRuleHitsBack[hidden] { display:none; }
 #leadRuleHitsBack { padding:12px 18px 0; display:flex; justify-content:flex-end; }
+
+
+#leadListTable .lead-view-extra-col[data-column-key^="testDrive:"] { min-width: 104px; }
+#leadListTable .lead-view-extra-col[data-column-key="testDrive:summary"] {
+  min-width: 180px;
+  max-width: 280px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

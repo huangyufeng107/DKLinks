@@ -2361,6 +2361,13 @@
     setTextById('leadDetailTitle', '线索详情 - ' + data.code);
     setTextById('leadDetailBreadcrumbCode', data.code);
     setTextById('leadDetailSummaryCode', data.code);
+    var testDriveResult = data.canView === false ? null : window.getLeadTestDriveResult?.(data.code);
+    document.getElementById('leadTestDriveFields').hidden = !testDriveResult;
+    document.getElementById('leadTestDriveEmpty').hidden = !!testDriveResult;
+    setTextById('leadTestDriveIntent', testDriveResult?.intent ?? '—');
+    setTextById('leadTestDriveVehicle', testDriveResult?.vehicle ?? '—');
+    setTextById('leadTestDriveStore', testDriveResult?.store ?? '—');
+    setTextById('leadTestDriveSummary', testDriveResult?.summary ?? '—');
     var evidence = data.policyEvidenceSnapshot;
     var linkedScheduleName = data.scheduleName || data.lockEntry?.scheduleName || data.supplierDispatchEvidence?.lead.scheduleName;
     setTextById('leadPolicySchedule', evidence ? (evidence.scheduleName || '未归属排期') : linkedScheduleName || '未记录');
