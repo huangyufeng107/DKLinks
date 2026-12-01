@@ -2362,12 +2362,27 @@
     setTextById('leadDetailBreadcrumbCode', data.code);
     setTextById('leadDetailSummaryCode', data.code);
     var testDriveResult = data.canView === false ? null : window.getLeadTestDriveResult?.(data.code);
-    document.getElementById('leadTestDriveFields').hidden = !testDriveResult;
+    var testDriveFields = document.getElementById('leadTestDriveFields');
+    testDriveFields.hidden = !testDriveResult;
     document.getElementById('leadTestDriveEmpty').hidden = !!testDriveResult;
-    setTextById('leadTestDriveIntent', testDriveResult?.intent ?? '—');
-    setTextById('leadTestDriveVehicle', testDriveResult?.vehicle ?? '—');
-    setTextById('leadTestDriveStore', testDriveResult?.store ?? '—');
-    setTextById('leadTestDriveSummary', testDriveResult?.summary ?? '—');
+    testDriveFields.querySelector('details').open = false;
+    testDriveFields.querySelectorAll('[data-test-drive-field]').forEach(function (field) {
+      field.textContent = window.getLeadTestDriveField?.(testDriveResult, field.dataset.testDriveField) ?? '—';
+    });
+    setTextById('leadTestDriveCustomerId', testDriveResult?.customer_id || '—');
+    var testDriveHistory = document.getElementById('leadTestDriveHistory');
+    testDriveHistory.replaceChildren();
+    var messages = Array.isArray(testDriveResult?.chat_history) ? testDriveResult.chat_history : [];
+    messages.forEach(function (message) {
+      var row = document.createElement('div');
+      var speaker = document.createElement('strong');
+      var content = document.createElement('p');
+      speaker.textContent = message.type === 'assistant' ? '试驾助手' : message.type === 'user' ? '客户' : (message.type || '—');
+      content.textContent = message.content || '—';
+      row.append(speaker, content);
+      testDriveHistory.append(row);
+    });
+    if (!messages.length) testDriveHistory.textContent = '—';
     var evidence = data.policyEvidenceSnapshot;
     var linkedScheduleName = data.scheduleName || data.lockEntry?.scheduleName || data.supplierDispatchEvidence?.lead.scheduleName;
     setTextById('leadPolicySchedule', evidence ? (evidence.scheduleName || '未归属排期') : linkedScheduleName || '未记录');

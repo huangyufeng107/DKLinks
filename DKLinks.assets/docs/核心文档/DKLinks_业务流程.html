@@ -1204,7 +1204,7 @@ html { scrollbar-gutter: stable; }
 <g class="scene-node scene-node-main"><rect x="36" y="83" width="208" height="74" rx="9"/>
 <text class="scene-node-title" x="140.0" y="108" text-anchor="middle">完成客户试驾分析</text>
 <text class="scene-node-sub" x="140.0" y="129" text-anchor="middle">直传供应商线索 ID</text>
-<text class="scene-node-sub" x="140.0" y="146" text-anchor="middle">及四项试驾数据</text>
+<text class="scene-node-sub" x="140.0" y="146" text-anchor="middle">及试驾回传结果</text>
 </g>
 <g class="scene-node scene-node-main"><rect x="319" y="83" width="266" height="74" rx="9"/>
 <text class="scene-node-title" x="452.0" y="108" text-anchor="middle">接收试驾补充字段回传</text>
@@ -1228,7 +1228,7 @@ html { scrollbar-gutter: stable; }
 <text class="scene-node-sub" x="720.5" y="369" text-anchor="middle">保留当前值，按约定反馈</text>
 </g>
 <g class="scene-node scene-node-ok"><rect x="319" y="443" width="266" height="78" rx="9"/>
-<text class="scene-node-title" x="452.0" y="468" text-anchor="middle">保存四项试驾补充字段</text>
+<text class="scene-node-title" x="452.0" y="468" text-anchor="middle">保存独立试驾补充结果</text>
 <text class="scene-node-sub" x="452.0" y="489" text-anchor="middle">只更新 D客连</text>
 <text class="scene-node-sub" x="452.0" y="506" text-anchor="middle">供详情、列表及导出共用</text>
 </g>
@@ -1249,10 +1249,10 @@ html { scrollbar-gutter: stable; }
   <div class="reading-table"><table class="tables">
     <thead><tr><th scope="col">交互</th><th scope="col">数据与责任</th><th scope="col">联调确认</th></tr></thead>
     <tbody>
-      <tr><th scope="row">助手 → D客连</th><td>助手完成分析后调用 D客连 的「线索补充字段回传」接口。提交供应商线索 ID、试驾意向级（H/A/B/C）、试驾小结内容、试驾车辆、试驾门店。</td><td>提供脱敏请求和响应样例。明确接口地址、认证、参数名和类型、必填、空值语义、车辆与门店标识及映射。</td></tr>
-      <tr><th scope="row">D客连 关联并保存</th><td>供应商线索 ID 匹配现有「来源线索ID」。唯一匹配且本次结果为最新有效值时，更新这条线索的四项独立试驾补充字段。沿用既有线索等级、意向车系和意向门店口径。</td><td>确认来源范围及如何识别原供应商，确认结果唯一标识、新旧判定依据、有效性规则和并发写入方式。核对车巴巴实际写入列。</td></tr>
+      <tr><th scope="row">助手 → D客连</th><td>助手完成分析后调用 D客连 的「线索补充字段回传」接口。提交供应商线索定位标识及试驾结果。供应商示例包含 callback_info 八项、customer_id 与 chat_history；customer_id 是否对应供应商线索 ID 须单独核验。</td><td>提供脱敏请求和响应样例。明确接口地址、认证、参数名和类型、必填、空值语义、车辆与门店标识及映射。</td></tr>
+      <tr><th scope="row">D客连 关联并保存</th><td>供应商线索 ID 匹配现有「来源线索ID」。唯一匹配且本次结果为最新有效值时，更新这条线索的独立试驾补充结果。沿用既有线索等级、意向车系和意向门店口径。</td><td>确认来源范围及如何识别原供应商，确认结果唯一标识、新旧判定依据、有效性规则和并发写入方式。核对车巴巴实际写入列。</td></tr>
       <tr><th scope="row">D客连 → 助手</th><td>按处理结论反馈。未找到原线索或匹配多条时不写入。重复、迟到旧结果或无效结果时保留当前值。</td><td>确认接受、忽略和失败如何区分，确定回执时点、返回码、哪些情形可重试，以及原线索晚到后的处理。</td></tr>
-      <tr><th scope="row">D客连 → 运营</th><td>「线索详情 → 拓展信息」展示只读卡片。「线索列表 → 列设置／导出数据」沿用筛选、可见列及字段权限。详情、列表和 Excel 以同一笔最新有效结果为准。</td><td>核对无结果空态、权限范围及页面和文件一致性。</td></tr>
+      <tr><th scope="row">D客连 → 运营</th><td>「线索详情 → 拓展信息」展示完整只读回传结果，助手侧 ID 和会话明细默认折叠。「线索列表 → 列设置／导出数据」仅使用意向试驾车型、意向试驾门店、期望试驾时间、客户旅程状态四项试驾字段，沿用筛选、可见列及字段权限。详情、列表和 Excel 以同一笔最新有效结果为准。</td><td>核对无结果空态、权限范围及页面和文件一致性。</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -1261,10 +1261,10 @@ html { scrollbar-gutter: stable; }
   <div class="reading-table"><table class="tables">
     <thead><tr><th scope="col">测试场景</th><th scope="col">预期结果</th></tr></thead>
     <tbody>
-      <tr><th scope="row">唯一匹配并收到有效新结果</th><td>仅该线索的四项补充字段更新。详情、列表及 Excel 值一致，线索中心不接收本次补充字段。</td></tr>
+      <tr><th scope="row">唯一匹配并收到有效新结果</th><td>仅该线索的独立试驾补充结果更新。详情、列表及 Excel 值一致，线索中心不接收本次补充字段。</td></tr>
       <tr><th scope="row">未入库、无匹配或同一范围内多条匹配</th><td>线索数据保持原值。按联调确认的回执和补偿规则核对。</td></tr>
       <tr><th scope="row">重复、迟到旧结果或无效结果</th><td>已保存的最新有效结果保持原值。Excel 每条线索只导出一笔当前结果。</td></tr>
-      <tr><th scope="row">并发或车巴巴同步</th><td>确认新旧回传并发时不会倒退到旧结果，并检查车巴巴写入列是否与四项试驾补充字段重叠。</td></tr>
+      <tr><th scope="row">并发或车巴巴同步</th><td>确认新旧回传并发时不会倒退到旧结果，并检查车巴巴写入列是否与试驾补充字段重叠。</td></tr>
     </tbody>
   </table></div>
   <p class="scene-related"><a href="../../../../产品方案/AI试驾助手/outputs/system-sequence-interface-verification-matrix.md" target="_blank" rel="noopener">接口核验矩阵 ↗</a> · <a href="../../../../产品方案/AI试驾助手/runtime/联调核对清单.md" target="_blank" rel="noopener">联调样例与用例 ↗</a></p>

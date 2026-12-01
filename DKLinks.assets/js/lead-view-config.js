@@ -18,15 +18,42 @@
     { key: 'action', name: '操作', fixed: true }
   ];
   var testDriveColumns = [
-    { key: 'testDrive:intent', name: '试驾意向级', type: '单选', field: { key: 'intent' }, testDrive: true },
-    { key: 'testDrive:summary', name: '试驾小结内容', type: '文本', field: { key: 'summary' }, testDrive: true },
-    { key: 'testDrive:vehicle', name: '试驾车辆', type: '文本', field: { key: 'vehicle' }, testDrive: true },
-    { key: 'testDrive:store', name: '试驾门店', type: '文本', field: { key: 'store' }, testDrive: true }
+    { key: 'testDrive:test_drive_model', name: '意向试驾车型', field: { key: 'test_drive_model' }, testDrive: true },
+    { key: 'testDrive:test_drive_store', name: '意向试驾门店', field: { key: 'test_drive_store' }, testDrive: true },
+    { key: 'testDrive:test_drive_time', name: '期望试驾时间', field: { key: 'test_drive_time' }, testDrive: true },
+    { key: 'testDrive:customer_journey_status', name: '客户旅程状态', field: { key: 'customer_journey_status' }, testDrive: true }
   ];
   var testDriveKeys = testDriveColumns.map(function (column) { return column.key; });
+  var testDriveStatuses = new Map([
+    ['success', '成功预约试驾'], ['pending', '意向跟进中'], ['failed', '暂败或无意向']
+  ]);
   var testDriveSampleCode = 'LD2026102700101';
-  var earlierTestDrive = { version: 1, intent: 'B', summary: '客户希望了解试驾安排。', vehicle: '轩逸', store: '广州示例 A 店' };
-  var latestTestDrive = { version: 2, intent: 'H', summary: '客户希望周六下午试驾天籁，优先安排在番禺。', vehicle: '天籁', store: '广州示例 B 店' };
+  var earlierTestDrive = {
+    version: 1,
+    customer_id: 'CUST-DEMO-001',
+    chat_history: [
+      { type: 'assistant', content: '您好，有想试驾的车型吗？' },
+      { type: 'user', content: '我想先了解一下轩逸的试驾安排。' }
+    ],
+    callback_info: {
+      test_drive_model: '轩逸', test_drive_store: '广州示例 A 店', test_drive_time: '',
+      customer_journey_status: 'pending', key_information: '先确认可选时间。',
+      other_remarks: '', salutation: '陈先生', chat_summary: '客户有试驾意向，日期待跟进确认。'
+    }
+  };
+  var latestTestDrive = {
+    version: 2,
+    customer_id: 'CUST-DEMO-001',
+    chat_history: [
+      { type: 'assistant', content: '您好，您希望在哪家门店试驾？' },
+      { type: 'user', content: '想周六下午在番禺试驾天籁。' }
+    ],
+    callback_info: {
+      test_drive_model: '天籁', test_drive_store: '广州示例 B 店', test_drive_time: '2026-12-05 14:00:00',
+      customer_journey_status: 'success', key_information: '周六下午试驾，优先番禺。',
+      other_remarks: '预计携一位家属到店。', salutation: '陈先生', chat_summary: '客户选择天籁，已确认样例试驾预约。'
+    }
+  };
   var currentTestDrive = earlierTestDrive;
   var brandCodes = { '理想汽车': 'LIXIANG', '问界': 'WENJIE', '东风日产': 'DONGFENG_NISSAN', '小鹏': 'XIAOPENG', '比亚迪': 'BYD' };
   var draft = null;
@@ -140,9 +167,14 @@
   window.getLeadTestDriveResult = function (leadCode) {
     return leadCode === testDriveSampleCode ? currentTestDrive : null;
   };
+  window.getLeadTestDriveField = function (result, key) {
+    var raw = result?.callback_info?.[key];
+    if (typeof raw !== 'string' || !raw.trim()) return '—';
+    return key === 'customer_journey_status' ? (testDriveStatuses.get(raw) || raw) : raw;
+  };
   function fieldValue(row, f) {
     var code = row.dataset?.leadCode || row.cells[0].querySelector('code')?.textContent.trim() || row.cells[0].textContent.trim();
-    if (f.testDrive) return window.getLeadTestDriveResult(code)?.[f.field.key] ?? '—';
+    if (f.testDrive) return window.getLeadTestDriveField(window.getLeadTestDriveResult(code), f.field.key);
     if (f.key === 'policy:schedule') { if (row.dataset?.scheduleName) return row.dataset.scheduleName; var snapshot = window.LeadPolicyEvidence.get(code); return snapshot ? snapshot.scheduleName : '未记录'; }
     var examples = {
       'LD2026051400001': { test_drive_intent: '有意试驾', trade_in_need: '有旧车需置换' },
@@ -195,7 +227,7 @@
     });
     var dropdown = document.getElementById('columnSettingsDropdown');
     dropdown.querySelectorAll('input').forEach(function (box, i) { box.dataset.columnKey = baseColumns[i].key; box.checked = config.columns.includes(baseColumns[i].key); box.closest('label').style.display = config.columns.includes(baseColumns[i].key) ? '' : 'none'; box.removeAttribute('onchange'); box.onchange = leadViewPersonalColumns; });
-    extraColumns.forEach(function (f) { var label = document.createElement('label'); label.className = 'column-settings-item'; var box = document.createElement('input'); box.type = 'checkbox'; box.dataset.columnKey = f.key; box.checked = !f.testDrive; box.onchange = leadViewPersonalColumns; label.appendChild(box); var span = document.createElement('span'); span.className = 'column-settings-item-label'; span.textContent = f.name; label.appendChild(span); dropdown.appendChild(label); });
+    extraColumns.forEach(function (f) { var label = document.createElement('label'); label.className = 'column-settings-item'; var box = document.createElement('input'); box.type = 'checkbox'; box.dataset.columnKey = f.key; box.checked = true; box.onchange = leadViewPersonalColumns; label.appendChild(box); var span = document.createElement('span'); span.className = 'column-settings-item-label'; span.textContent = f.name; label.appendChild(span); dropdown.appendChild(label); });
     var style = document.getElementById('lead-view-style') || document.createElement('style'); style.id = 'lead-view-style'; document.head.appendChild(style);
     var saved; try { saved = JSON.parse(localStorage.getItem('dkLeadPersonal:' + (brand || 'all'))); } catch (e) {}
     var legacy = saved && Array.isArray(saved.visible) && saved.visible.length === baseColumns.length + extraColumns.length - testDriveColumns.length ? saved.visible : null;

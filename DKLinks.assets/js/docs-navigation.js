@@ -37,13 +37,13 @@
 
   const tabs = [
     ['prototype', '产品原型', './DKLinks.html'],
-    ['requirements', '需求说明', 'DKLinks.assets/docs/需求说明/index.html?v=20261130-v126-docs'],
-    ['system-blueprint', '技术参考 · 系统蓝图', 'DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261130-v126-docs'],
-    ['function-doc', '功能说明', 'DKLinks.assets/docs/核心文档/DKLinks_功能说明.html?v=20261130-v126-docs'],
-    ['interaction', '页面交互图', 'DKLinks.assets/docs/核心文档/DKLinks_页面交互图.html?v=20261130-v126-docs'],
-    ['business-flow', '业务流程', 'DKLinks.assets/docs/核心文档/DKLinks_业务流程.html?v=20261130-v126-docs'],
-    ['feature-list', '功能点清单', 'DKLinks.assets/docs/核心文档/DKLinks_功能点清单.html?v=20261130-v126-docs'],
-    ['version-log', '版本日志', 'DKLinks.assets/docs/核心文档/DKLinks_版本日志.html?v=20261130-v126-docs']
+    ['requirements', '需求说明', 'DKLinks.assets/docs/需求说明/index.html?v=20261201-test-drive-fields'],
+    ['system-blueprint', '技术参考 · 系统蓝图', 'DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261201-test-drive-fields'],
+    ['function-doc', '功能说明', 'DKLinks.assets/docs/核心文档/DKLinks_功能说明.html?v=20261201-test-drive-fields'],
+    ['interaction', '页面交互图', 'DKLinks.assets/docs/核心文档/DKLinks_页面交互图.html?v=20261201-test-drive-fields'],
+    ['business-flow', '业务流程', 'DKLinks.assets/docs/核心文档/DKLinks_业务流程.html?v=20261201-test-drive-fields'],
+    ['feature-list', '功能点清单', 'DKLinks.assets/docs/核心文档/DKLinks_功能点清单.html?v=20261201-test-drive-fields'],
+    ['version-log', '版本日志', 'DKLinks.assets/docs/核心文档/DKLinks_版本日志.html?v=20261201-test-drive-fields']
   ];
   const primaryTabs = ['prototype', 'function-doc', 'business-flow', 'version-log'];
   const primaryTabFor = {

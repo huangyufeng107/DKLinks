@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="DKLinks.assets/css/app.css?v=20261130-test-drive-detail">
+<link rel="stylesheet" href="DKLinks.assets/css/app.css?v=20261201-test-drive-fields">
 <link rel="stylesheet" href="DKLinks.assets/css/lead-import.css?v=20261112-3">
 <link rel="stylesheet" href="DKLinks.assets/css/sms-rules.css?v=20261124-sms-records">
 <link rel="stylesheet" href="DKLinks.assets/css/docs-navigation.css?v=20261020-modal-offset">
-<script defer src="DKLinks.assets/js/docs-navigation.js?v=20261130-v126-docs"></script>
+<script defer src="DKLinks.assets/js/docs-navigation.js?v=20261201-test-drive-fields"></script>
 <style>
 /* ===== 锁单排查（局部样式） ===== */
 .lock-rule-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; margin: 0 3px 3px 0; border-radius: 5px; background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 700; }
@@ -2782,23 +2782,54 @@ X-Signature = HmacSHA256(
         <section class="detail-section" aria-labelledby="leadTestDriveTitle">
           <h3 class="detail-title" id="leadTestDriveTitle">AI 试驾助手</h3>
           <p class="lead-test-drive-empty" id="leadTestDriveEmpty">暂无有效试驾结果</p>
-          <div class="detail-grid" id="leadTestDriveFields" hidden>
-            <div class="detail-item">
-              <div class="detail-label">试驾意向级</div>
-              <div class="detail-value" id="leadTestDriveIntent">—</div>
+          <div id="leadTestDriveFields" hidden>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <div class="detail-label">意向试驾车型</div>
+                <div class="detail-value" data-test-drive-field="test_drive_model">—</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">意向试驾门店</div>
+                <div class="detail-value" data-test-drive-field="test_drive_store">—</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">期望试驾时间</div>
+                <div class="detail-value" data-test-drive-field="test_drive_time">—</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">客户旅程状态</div>
+                <div class="detail-value" data-test-drive-field="customer_journey_status">—</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">客户称呼</div>
+                <div class="detail-value" data-test-drive-field="salutation">—</div>
+              </div>
+              <div class="detail-item lead-test-drive-summary">
+                <div class="detail-label">会话总结</div>
+                <div class="detail-value" data-test-drive-field="chat_summary">—</div>
+              </div>
+              <div class="detail-item lead-test-drive-summary">
+                <div class="detail-label">重点跟进信息</div>
+                <div class="detail-value" data-test-drive-field="key_information">—</div>
+              </div>
+              <div class="detail-item lead-test-drive-summary">
+                <div class="detail-label">其他备注</div>
+                <div class="detail-value" data-test-drive-field="other_remarks">—</div>
+              </div>
             </div>
-            <div class="detail-item">
-              <div class="detail-label">试驾车辆</div>
-              <div class="detail-value" id="leadTestDriveVehicle">—</div>
-            </div>
-            <div class="detail-item">
-              <div class="detail-label">试驾门店</div>
-              <div class="detail-value" id="leadTestDriveStore">—</div>
-            </div>
-            <div class="detail-item lead-test-drive-summary">
-              <div class="detail-label">试驾小结内容</div>
-              <div class="detail-value" id="leadTestDriveSummary">—</div>
-            </div>
+            <details class="lead-test-drive-conversation">
+              <summary>会话原始记录</summary>
+              <div class="detail-grid">
+                <div class="detail-item lead-test-drive-summary">
+                  <div class="detail-label">助手侧客户 ID</div>
+                  <div class="detail-value" id="leadTestDriveCustomerId">—</div>
+                </div>
+                <div class="detail-item lead-test-drive-summary">
+                  <div class="detail-label">会话记录</div>
+                  <div id="leadTestDriveHistory" class="lead-test-drive-history"></div>
+                </div>
+              </div>
+            </details>
           </div>
         </section>
         <div class="detail-section">
@@ -6508,7 +6539,7 @@ X-Signature = HmacSHA256(
 <script src="DKLinks.assets/js/supplier-dispatch-logs.js?v=20261118-lead-ops"></script>
 <script src="DKLinks.assets/js/schedule-supplier-goals.js?v=lock-entry-link"></script>
 <script src="DKLinks.assets/js/lead-policy-evidence.js?v=20261104-brand-manual-demo"></script>
-<script src="DKLinks.assets/js/custom-fields.js?v=20261130-test-drive-detail"></script>
+<script src="DKLinks.assets/js/custom-fields.js?v=20261201-test-drive-fields"></script>
 <script src="DKLinks.assets/js/ai-call-records.js?v=20261124-sms-review"></script>
 <script src="DKLinks.assets/js/lead-trace.js?v=20261118-lead-ops"></script>
 <script src="DKLinks.assets/js/manual-dispatch-review.js?v=20261118-lead-ops"></script>
@@ -6520,7 +6551,7 @@ X-Signature = HmacSHA256(
 <script src="DKLinks.assets/js/outbound-config-tabs.js?v=20261022-four-tabs"></script>
 <script src="DKLinks.assets/js/outbound-flow-walkthrough.js?v=20261021-nissan-flow-data"></script>
 <script src="DKLinks.assets/js/lead-intercept-smartcode.js?v=20261027-regression-close"></script>
-<script src="DKLinks.assets/js/lead-view-config.js?v=20261130-test-drive-detail"></script>
+<script src="DKLinks.assets/js/lead-view-config.js?v=20261201-test-drive-fields"></script>
 <script defer src="DKLinks.assets/js/lead-import.js?v=20261112-2"></script>
 <script src="DKLinks.assets/js/schedule-policy.js?v=20261116-brand-readonly"></script>
 

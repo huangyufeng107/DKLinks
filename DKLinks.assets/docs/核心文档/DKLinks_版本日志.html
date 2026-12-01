@@ -431,14 +431,14 @@ html { scrollbar-gutter: stable; }
       <tbody>
         <tr id="release-126-R1">
           <td>V126-R1<br>新增</td>
-          <td><strong>接收并保存试驾补充信息</strong><br>按供应商线索 ID 匹配来源线索ID。唯一匹配后保存试驾意向级、小结内容、试驾车辆和试驾门店。重复或迟到的旧结果保留当前值。</td>
+          <td><strong>接收并保存试驾补充信息</strong><br>按供应商线索 ID 匹配来源线索ID。唯一匹配后保存实际回传的试驾补充结果。重复或迟到的旧结果保留当前值。</td>
           <td><a href="DKLinks_功能说明.html#lead-test-drive-acceptance" target="_blank" rel="noopener">功能与验收 AC-001 至 AC-003 ↗</a></td>
           <td><a href="../../../../产品方案/AI试驾助手/outputs/business-scenario-list.md" target="_blank" rel="noopener">SC-001、SC-002 ↗</a></td>
           <td><a href="../../../../产品方案/AI试驾助手/outputs/system-sequence-interface-verification-matrix.md" target="_blank" rel="noopener">接口核验 ↗</a></td>
         </tr>
         <tr id="release-126-R2">
           <td>V126-R2<br>迭代</td>
-          <td><strong>导出试驾补充字段</strong><br>四项试驾字段纳入现有「列设置」及「导出数据」。按筛选和可见列导出每条线索最新一笔有效结果，供运营线下抽样核对。</td>
+          <td><strong>导出试驾补充字段</strong><br>意向试驾车型、意向试驾门店、期望试驾时间、客户旅程状态纳入现有「列设置」及「导出数据」。按筛选和可见列导出每条线索最新一笔有效结果，供运营线下抽样核对。</td>
           <td><a href="DKLinks_功能说明.html#lead-test-drive-acceptance" target="_blank" rel="noopener">功能与验收 AC-004 ↗</a></td>
           <td><a href="../../../../产品方案/AI试驾助手/outputs/business-scenario-list.md" target="_blank" rel="noopener">SC-003 ↗</a></td>
           <td><a href="../../../DKLinks.html?prototypeReview=lead-test-drive#dk-prototype" target="_blank" rel="noopener">线索列表 ↗</a></td>
@@ -446,7 +446,7 @@ html { scrollbar-gutter: stable; }
       </tbody>
         <tr id="release-126-R3">
           <td>V126-R3<br>迭代</td>
-          <td><strong>在线索详情查看 AI 试驾结果</strong><br>「拓展信息」顶部新增只读卡片，显示与列表及导出一致的最新有效试驾结果。无有效结果时显示「暂无有效试驾结果」。</td>
+          <td><strong>在线索详情查看 AI 试驾结果</strong><br>「拓展信息」顶部新增只读卡片，展示八项业务字段，客户 ID 与会话记录默认折叠。详情、列表和导出使用同一笔最新有效结果。无有效结果时显示「暂无有效试驾结果」。</td>
           <td><a href="../../../../产品方案/AI试驾助手/runtime/联调核对清单.md#详情卡片核对" target="_blank" rel="noopener">详情卡片核对 ↗</a></td>
           <td><a href="#scope-126">本版范围</a></td>
           <td><a href="../../../DKLinks.html?prototypeReview=lead-test-drive-detail#dk-prototype" target="_blank" rel="noopener">线索详情样例 ↗</a></td>
@@ -455,7 +455,7 @@ html { scrollbar-gutter: stable; }
   </div>
   <div class="change-group">
     <div class="change-group-title">材料同步与验证记录</div>
-    <div class="release-note">四项试驾数据作为独立补充字段保存于 D客连。原有线索等级、意向车系及意向门店沿用现行口径。</div>
+    <div class="release-note">试驾结果作为独立补充数据保存于 D客连。12 月 1 日按供应商字段说明更新列表及详情展示口径。原有线索等级、意向车系及意向门店沿用现行口径。</div>
     <p>已在 Chrome 核对模拟回传、筛选、列显隐、详情展示与空态、跨线索切换和 Excel 下载。</p>
     <p class="release-scope-note">待联调确认真实报文、来源线索 ID 的匹配范围、最新有效结果判定依据和车巴巴实际写入字段。</p>
   </div>
