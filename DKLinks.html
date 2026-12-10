@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="DKLinks.assets/css/app.css?v=20261201-test-drive-fields">
+<link rel="stylesheet" href="DKLinks.assets/css/app.css?v=20261210-v127">
 <link rel="stylesheet" href="DKLinks.assets/css/lead-import.css?v=20261112-3">
 <link rel="stylesheet" href="DKLinks.assets/css/sms-rules.css?v=20261124-sms-records">
 <link rel="stylesheet" href="DKLinks.assets/css/docs-navigation.css?v=20261020-modal-offset">
-<script defer src="DKLinks.assets/js/docs-navigation.js?v=20261201-test-drive-fields"></script>
+<script defer src="DKLinks.assets/js/docs-navigation.js?v=20261210-v127"></script>
 <style>
 /* ===== 锁单排查（局部样式） ===== */
 .lock-rule-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; margin: 0 3px 3px 0; border-radius: 5px; background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 700; }
@@ -2302,6 +2302,27 @@ X-Signature = HmacSHA256(
                 <option>轩逸</option>
                 <option>天籁</option>
               </select>
+            </div>
+            <div class="filter-item" data-lead-view-filter="store" style="display:none">
+              <span class="filter-label" id="leadListStoreLabel">意向门店（经销商）</span>
+              <input type="hidden" id="leadListStore">
+              <details class="lead-store-picker" id="leadStorePicker">
+                <summary aria-labelledby="leadListStoreLabel leadStoreSelected"><span id="leadStoreSelected">全部</span></summary>
+                <div class="lead-store-panel">
+                  <label class="filter-label" for="leadStoreSearch">搜索门店名称／编码</label>
+                  <input type="search" id="leadStoreSearch" class="filter-input" placeholder="输入门店名称或编码" oninput="renderLeadStoreOptions()" autocomplete="off">
+                  <div class="lead-store-options" id="leadStoreOptions" aria-label="可选意向门店"></div>
+                </div>
+              </details>
+            </div>
+            <div class="filter-item lead-received-date" data-lead-view-filter="receivedDate" style="display:none">
+              <span class="filter-label" id="leadReceivedDateLabel">接收日期</span>
+              <div class="lead-date-range" role="group" aria-labelledby="leadReceivedDateLabel">
+                <input type="date" class="filter-input" id="leadReceivedFrom" aria-label="接收开始日期" aria-describedby="leadReceivedDateError" onchange="filterClueList()">
+                <span>至</span>
+                <input type="date" class="filter-input" id="leadReceivedTo" aria-label="接收结束日期" aria-describedby="leadReceivedDateError" onchange="filterClueList()">
+              </div>
+              <span class="lead-date-error" id="leadReceivedDateError" role="alert" hidden></span>
             </div>
             <div class="lead-list-search-actions"><button class="btn btn-primary" type="button" onclick="filterClueList()">查询</button><button class="btn btn-secondary" type="button" onclick="clearClueFilter()">重置</button></div>
           </div>
@@ -6516,7 +6537,8 @@ X-Signature = HmacSHA256(
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script src="DKLinks.assets/js/core-navigation.js?v=20261124-sms-rules"></script>
 <script src="DKLinks.assets/js/vehicle-series.js?v=20261106-store-terminology"></script>
-<script src="DKLinks.assets/js/region-management.js?v=20261118-lead-ops"></script>
+<script src="DKLinks.assets/js/lead-store-date-filters.js?v=20261210-v127"></script>
+<script src="DKLinks.assets/js/region-management.js?v=20261210-v127"></script>
 <script src="DKLinks.assets/js/store-management.js?v=20261118-lead-ops"></script>
 <div class="modal-overlay" id="scheduleConfigIssueModal" role="dialog" aria-modal="true" aria-labelledby="scheduleConfigIssueTitle"><div class="modal"><div class="modal-header"><span class="modal-title" id="scheduleConfigIssueTitle">请检查排期配置</span><button class="modal-close" type="button" onclick="closeModal('scheduleConfigIssueModal')" aria-label="关闭">×</button></div><div class="modal-body"><p id="scheduleConfigIssueText"></p><p class="form-hint">请调整对应字段后重新保存，已填写的内容会保留。</p></div><div class="modal-footer"><button class="btn btn-primary" type="button" onclick="closeModal('scheduleConfigIssueModal')">返回修改</button></div></div></div>
 <script src="DKLinks.assets/js/operations-management.js?v=20261118-lead-ops"></script>
@@ -6551,7 +6573,7 @@ X-Signature = HmacSHA256(
 <script src="DKLinks.assets/js/outbound-config-tabs.js?v=20261022-four-tabs"></script>
 <script src="DKLinks.assets/js/outbound-flow-walkthrough.js?v=20261021-nissan-flow-data"></script>
 <script src="DKLinks.assets/js/lead-intercept-smartcode.js?v=20261027-regression-close"></script>
-<script src="DKLinks.assets/js/lead-view-config.js?v=20261201-test-drive-fields"></script>
+<script src="DKLinks.assets/js/lead-view-config.js?v=20261210-v127"></script>
 <script defer src="DKLinks.assets/js/lead-import.js?v=20261112-2"></script>
 <script src="DKLinks.assets/js/schedule-policy.js?v=20261116-brand-readonly"></script>
 

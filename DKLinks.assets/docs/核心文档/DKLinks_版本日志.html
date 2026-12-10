@@ -373,8 +373,8 @@ html { scrollbar-gutter: stable; }
     <div class="doc-meta-list">
       <span><span class="meta-label">系统：</span>D客连 · SaaS平台</span>
       <span><span class="meta-label">板块：</span>多板块</span>
-      <span><span class="meta-label">版本：</span>v1.2.6</span>
-      <span><span class="meta-label">日期：</span>2026-11-30</span>
+      <span><span class="meta-label">版本：</span>v1.2.7</span>
+      <span><span class="meta-label">日期：</span>2026-12-10</span>
     </div>
   </div>
 
@@ -382,9 +382,9 @@ html { scrollbar-gutter: stable; }
     <aside class="version-sidebar" aria-label="版本快速索引">
       <div class="version-panel-title"><strong>版本快速索引</strong><button class="sidebar-collapse-unified version-toggle" type="button" id="versionLeftCollapse" aria-label="收起版本快速索引">收起侧栏</button></div>
       <label class="version-search-label" for="versionSearch">按版本号搜索</label>
-      <input class="version-search" id="versionSearch" type="search" placeholder="例如 v1.2.6" autocomplete="off">
+      <input class="version-search" id="versionSearch" type="search" placeholder="例如 v1.2.7" autocomplete="off">
       <p class="version-search-hint" id="versionSearchStatus" role="status">输入版本号，快速定位对应版本日志</p>
-      <nav class="version-nav" aria-label="选择版本"><a href="#version-126" data-version="version-126"><span>v1.2.6</span><small>2026-11-30</small></a><a href="#version-125" data-version="version-125"><span>v1.2.5</span><small>2026-11-24</small></a><a href="#version-124" data-version="version-124"><span>v1.2.4</span><small>2026-11-18</small></a><a href="#version-123" data-version="version-123"><span>v1.2.3</span><small>2026-11-12</small></a><a href="#version-122" data-version="version-122"><span>v1.2.2</span><small>2026-10-26</small></a><a href="#version-121" data-version="version-121"><span>v1.2.1</span><small>2026-10-22</small></a><a href="#version-120" data-version="version-120"><span>v1.2.0</span><small>2026-09-29</small></a><a href="#version-111" data-version="version-111"><span>v1.1.1</span><small>2026-07-16</small></a><a href="#version-110" data-version="version-110"><span>v1.1.0</span><small>2026-07-10</small></a></nav>
+      <nav class="version-nav" aria-label="选择版本"><a href="#version-127" data-version="version-127"><span>v1.2.7</span><small>2026-12-10</small></a><a href="#version-126" data-version="version-126"><span>v1.2.6</span><small>2026-11-30</small></a><a href="#version-125" data-version="version-125"><span>v1.2.5</span><small>2026-11-24</small></a><a href="#version-124" data-version="version-124"><span>v1.2.4</span><small>2026-11-18</small></a><a href="#version-123" data-version="version-123"><span>v1.2.3</span><small>2026-11-12</small></a><a href="#version-122" data-version="version-122"><span>v1.2.2</span><small>2026-10-26</small></a><a href="#version-121" data-version="version-121"><span>v1.2.1</span><small>2026-10-22</small></a><a href="#version-120" data-version="version-120"><span>v1.2.0</span><small>2026-09-29</small></a><a href="#version-111" data-version="version-111"><span>v1.1.1</span><small>2026-07-16</small></a><a href="#version-110" data-version="version-110"><span>v1.1.0</span><small>2026-07-10</small></a></nav>
       <p class="version-search-empty" id="versionSearchEmpty">没有匹配的版本</p>
     </aside>
     <main class="version-main awaiting-selection">
@@ -393,7 +393,7 @@ html { scrollbar-gutter: stable; }
   <div class="summary-strip" id="version-overview">
     <div class="summary-card">
       <div class="summary-label">当前版本</div>
-      <div class="summary-value">v1.2.6</div>
+      <div class="summary-value">v1.2.7</div>
     </div>
     <div class="summary-card">
       <div class="summary-label">本轮更新</div>
@@ -406,11 +406,22 @@ html { scrollbar-gutter: stable; }
   </div>
 
 <section class="version-landing" id="versionLanding"><h2>请选择版本日志</h2><p>从左侧版本快速索引选择版本，查看对应的更新内容。</p></section>
+<div class="version-card" id="version-127">
+  <div class="version-card-header"><div class="version-tag"><span class="v-label">v</span>1.2.7</div><div class="version-date">2026-12-10</div><div class="version-status status-current">当前原型版本 · 待实屏验收</div><a class="release-prototype-button" href="../../../DKLinks.html?prototypeReview=lead-store-date-config#dk-prototype" target="_blank" rel="noopener">查看列表配置 ↗</a></div>
+  <div class="version-summary"><strong>主题</strong> · 在线索列表按意向门店（经销商）与接收日期组合查询。<br><strong>范围</strong> · 查询条件配置与发布、门店和日期查询、筛选结果导出，共 3 组迭代；同步现行功能说明、功能清单、既有交互说明及需求状态。<br><strong>交付状态</strong> · 本地原型已更新，配置仍保存在当前浏览器。浏览器实屏及实际下载待验收；生产接口、后台配置持久化和真实权限待研发实施。</div>
+  <div class="change-group"><div class="change-group-title">先看诉求，再看规则和验证</div><div class="release-note">运营需要查询某经销商在一段日期内的线索。先进入「线索列表配置」，选择公共或目标品牌，勾选「意向门店（经销商）」和「接收日期」并发布，再进入列表搜索门店、填写日期，核查数量并导出。本轮按用户指示沿用意向门店和接收日期口径；独立运营确认仍保留待补充状态。</div><div class="release-links"><a href="../需求说明/线索列表_经销商与接收日期筛选_需求说明.html" target="_blank" rel="noopener">需求依据 ↗</a><a href="DKLinks_功能说明.html#lead-store-date-config" target="_blank" rel="noopener">配置规则 ↗</a><a href="DKLinks_功能说明.html#lead-store-date-query" target="_blank" rel="noopener">查询规则 ↗</a><a href="../../../DKLinks.html?prototypeReview=lead-store-date#dk-prototype" target="_blank" rel="noopener">打开线索列表 ↗</a></div></div>
+  <div class="change-group"><div class="change-group-title" id="scope-127">变更追溯</div><div class="release-scroll"><table class="release-table"><thead><tr><th>编号 / 类型</th><th>变更与结果</th><th>功能规格 / 验收</th><th>功能清单</th><th>页面交互 / 业务流程</th></tr></thead><tbody>
+    <tr id="release-127-R1"><td>V127-R1<br>迭代</td><td><strong>发布门店与接收日期查询配置</strong><br>两个内置可选查询项，各范围独立发布；旧配置默认不启用，取消后清空隐藏条件。沿用现有门店和时间列表列。</td><td><a href="DKLinks_功能说明.html#lead-store-date-config">配置规则</a><br><a href="DKLinks_功能说明.html#acceptance-lead-view-config">配置验收</a></td><td><a href="DKLinks_功能点清单.html?release=v1.2.7#feature-127-1">配置发布迭代</a></td><td><a href="DKLinks_页面交互图.html#interaction-79">品牌视图配置与发布</a></td></tr>
+    <tr id="release-127-R2"><td>V127-R2<br>迭代</td><td><strong>按门店和接收日期查询线索</strong><br>门店名称／编码搜索、ID 精确单选；日期含起止日全天，支持单边界。条件与现有筛选取交集，联动标签、状态数量及分页。</td><td><a href="DKLinks_功能说明.html#lead-store-date-query">字段与查询规则</a><br><a href="DKLinks_功能说明.html#acceptance-lead-store-date">查询验收</a></td><td><a href="DKLinks_功能点清单.html?release=v1.2.7#feature-127-2">列表查询迭代</a></td><td><a href="DKLinks_页面交互图.html#interaction-79">启用条件至组合查询</a></td></tr>
+    <tr id="release-127-R3"><td>V127-R3<br>迭代</td><td><strong>导出当前门店和日期匹配结果</strong><br>复用全部匹配分页与可见列的导出；日期范围非法时提示并阻止导出，无结果沿用空态。</td><td><a href="DKLinks_功能说明.html#acceptance-lead-store-date">导出与异常验收</a></td><td><a href="DKLinks_功能点清单.html?release=v1.2.7#feature-127-3">筛选结果导出迭代</a></td><td><a href="DKLinks_页面交互图.html#interaction-79">查询与导出路径</a></td></tr>
+  </tbody></table></div></div>
+  <div class="change-group"><div class="change-group-title">材料同步与验证记录</div><div class="release-note">查询项与默认列独立配置；经销商按意向门店，日期按接收时间。正式查询应按门店关联 ID、业务时区及服务端权限执行，列表／数量／导出共用条件。历史演示行缺少门店 ID 时使用 DEMO 样例身份，不冒充生产主数据。</div><p><strong>关联材料：</strong>本版需求、现行功能说明、功能清单及既有交互说明通过本页链接追溯。</p><p id="verification-127"><strong>本次验证：</strong>16 项门店／日期与配置 DOM 模拟检查通过；既有线索列表运营回归通过。文档 DOM 检查通过功能深链接切换、版本功能筛选、版本定位、交互卡片定位及需求搜索重置；本版新增链接、资源引用及 JS 语法静态检查通过。导出验证检查生成的数据，未验证浏览器实际下载。</p><p class="release-scope-note">本地配置与演示数据不代表后台能力。浏览器先前拒绝访问本地 file 页面，未绕过限制；实屏布局、真实 Excel 下载、生产接口和服务端权限验收待完成。未替运营生成批准记录，未发布在线版本。</p></div>
+</div>
 <div class="version-card" id="version-126">
   <div class="version-card-header">
     <div class="version-tag"><span class="v-label">v</span>1.2.6</div>
     <div class="version-date">2026-11-30</div>
-    <div class="version-status status-current">当前原型版本</div>
+    <div class="version-status">历史版本</div>
     <a class="release-prototype-button" href="../../../DKLinks.html?prototypeReview=lead-test-drive#dk-prototype" target="_blank" rel="noopener">查看线索列表示例 ↗</a>
   </div>
   <div class="version-summary"><strong>主题</strong> · 将 AI 试驾助手的分析结果关联到原线索，供运营导出并抽样核对。<br><strong>范围</strong> · 试驾补充字段回传与保存、线索列表导出、线索详情展示，共 3 组变更。<br><strong>交付状态</strong> · 本地原型已实现模拟回传、Excel 导出和详情展示。实际回传接口待联调。</div>
@@ -542,7 +553,7 @@ html { scrollbar-gutter: stable; }
   <!-- ═══ Version Timeline ═══ -->
   <div class="timeline-section" id="version-timeline">
     <div class="timeline-title">版本时间线</div>
-    <div class="timeline"><div class="timeline-item"><div class="timeline-dot dot-current"></div><span class="tl-version">v1.2.6</span><span class="tl-date">2026-11-30</span><p class="tl-summary">AI 试驾助手补充信息回传设计，线索列表支持试驾导出，详情支持只读查看。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.5</span><span class="tl-date">2026-11-24</span><p class="tl-summary">短信触达的规则、模板、导入及逐条追溯。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.4</span><span class="tl-date">2026-11-18</span><p class="tl-summary">按量付费排期支持供应商达标停发、原传与派生下发追溯、报表来源统计及锁单明细查询。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.3</span><span class="tl-date">2026-11-12</span><p class="tl-summary">线索列表新增批量导入，支持品牌模板、逐行校验与统一接收演示。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.2</span><span class="tl-date">2026-10-26</span><p class="tl-summary">按品牌配置线索列表查询条件和默认列，发布后应用于列表、个人列设置和导出；补齐配置权限与现行文档。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.1</span><span class="tl-date">2026-10-22</span><p class="tl-summary">AI外呼配置与话单、七环节处理进度、人工决定、号码检测与下发映射解耦，以及六份文档同步；原型更新，接口待联调。</p></div>
+    <div class="timeline"><div class="timeline-item"><div class="timeline-dot dot-current"></div><span class="tl-version">v1.2.7</span><span class="tl-date">2026-12-10</span><p class="tl-summary">按品牌配置意向门店与接收日期查询，联动组合筛选、数量、分页与导出；本地原型待实屏验收。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.6</span><span class="tl-date">2026-11-30</span><p class="tl-summary">AI 试驾助手补充信息回传设计，线索列表支持试驾导出，详情支持只读查看。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.5</span><span class="tl-date">2026-11-24</span><p class="tl-summary">短信触达的规则、模板、导入及逐条追溯。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.4</span><span class="tl-date">2026-11-18</span><p class="tl-summary">按量付费排期支持供应商达标停发、原传与派生下发追溯、报表来源统计及锁单明细查询。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.3</span><span class="tl-date">2026-11-12</span><p class="tl-summary">线索列表新增批量导入，支持品牌模板、逐行校验与统一接收演示。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.2</span><span class="tl-date">2026-10-26</span><p class="tl-summary">按品牌配置线索列表查询条件和默认列，发布后应用于列表、个人列设置和导出；补齐配置权限与现行文档。</p></div><div class="timeline-item"><div class="timeline-dot"></div><span class="tl-version">v1.2.1</span><span class="tl-date">2026-10-22</span><p class="tl-summary">AI外呼配置与话单、七环节处理进度、人工决定、号码检测与下发映射解耦，以及六份文档同步；原型更新，接口待联调。</p></div>
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <span class="tl-version">v1.2.0</span>

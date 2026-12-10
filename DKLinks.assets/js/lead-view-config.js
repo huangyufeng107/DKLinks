@@ -7,7 +7,9 @@
     { key: 'level', name: '线索等级', type: '单选' },
     { key: 'apikey', name: 'API Key', type: '单选' },
     { key: 'brand', name: '品牌', type: '单选', fixed: true },
-    { key: 'series', name: '意向车系', type: '单选' }
+    { key: 'series', name: '意向车系', type: '单选' },
+    { key: 'store', name: '意向门店（经销商）', type: '搜索单选', optIn: true },
+    { key: 'receivedDate', name: '接收日期', type: '日期范围', optIn: true }
   ];
   var baseColumns = [
     { key: 'code', name: '线索编号', fixed: true }, { key: 'customer', name: '客户信息', fixed: true },
@@ -97,7 +99,7 @@
   function defaults(brand) {
     var extras = fields(brand).filter(function (f) { return f.field.scope === 'brand'; });
     return {
-      filters: baseFilters.map(function (f) { return f.key; }).concat(extras.filter(function (f) { return [1, 2, 3, 4].includes(f.field.type); }).map(function (f) { return f.key; })),
+      filters: baseFilters.filter(function (f) { return !f.optIn; }).map(function (f) { return f.key; }).concat(extras.filter(function (f) { return [1, 2, 3, 4].includes(f.field.type); }).map(function (f) { return f.key; })),
       columns: baseColumns.map(function (f) { return f.key; }).concat(extras.map(function (f) { return f.key; }))
     };
   }
@@ -200,8 +202,11 @@
     page.querySelectorAll('[data-lead-view-filter]').forEach(function (el) {
       var visible = config.filters.includes(el.dataset.leadViewFilter);
       el.style.display = visible ? '' : 'none';
-      if (!visible && el.dataset.leadViewFilter !== 'status') el.querySelector('select').value = '';
+      if (!visible && el.dataset.leadViewFilter !== 'status') {
+        el.querySelectorAll('input, select').forEach(function (input) { input.value = ''; });
+      }
     });
+    if (typeof syncLeadStoreFilter === 'function') syncLeadStoreFilter();
     page.querySelector('.search-input-wrapper').style.display = config.filters.includes('search') ? '' : 'none';
     var bar = document.querySelector('#leadListMoreFilters .lead-list-secondary-filters');
     available(brand, 'filters').filter(function (f) { return f.field && config.filters.includes(f.key); }).forEach(function (f) {
@@ -288,9 +293,11 @@
     leadListScheduleScope = null;
     clearClueFilter();
     document.getElementById('leadListBrand').value = currentBrand;
+    leadViewApplyList();
     navigateTo('leads');
   };
   window.exportClueData = function () {
+    if (typeof validateLeadReceivedDate === 'function' && !validateLeadReceivedDate(true)) return;
     if (typeof XLSX === 'undefined') { showToast('导出组件未加载，请稍后重试', 'error'); return; }
     var table = document.getElementById('clue-tbody').closest('table');
     var rows = typeof getFilteredLeadRows === 'function' ? getFilteredLeadRows() : Array.from(table.tBodies[0].rows).filter(function (row) { return getComputedStyle(row).display !== 'none'; });

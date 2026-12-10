@@ -1011,7 +1011,8 @@
   var leadListScheduleScope = null;
   var leadListFilters = [
     'leadListKeyword', 'leadListBrand', 'leadListSeries', 'leadListChannel', 'leadListLevel',
-    'cluePhoneStatusFilter', 'leadListStatus', 'leadDispatchOriginFilter', 'leadDispatchReasonFilter'
+    'cluePhoneStatusFilter', 'leadListStatus', 'leadDispatchOriginFilter', 'leadDispatchReasonFilter',
+    'leadListStore', 'leadReceivedFrom', 'leadReceivedTo'
   ];
 
   function leadListFilterInputs() {
@@ -1098,15 +1099,19 @@
   function showActiveLeadFilters() {
     var chipList = document.getElementById('leadListActiveFilters');
     if (!chipList) return;
-    var inputs = leadListFilterInputs().filter(function (input) { return input.id !== 'leadListStatus' && input.value.trim(); });
-    chipList.hidden = !inputs.length;
+    var inputs = leadListFilterInputs().filter(function (input) {
+      return !['leadListStatus', 'leadReceivedFrom', 'leadReceivedTo'].includes(input.id) && input.value.trim();
+    });
+    var dateFrom = document.getElementById('leadReceivedFrom')?.value || '';
+    var dateTo = document.getElementById('leadReceivedTo')?.value || '';
+    chipList.hidden = !inputs.length && !dateFrom && !dateTo;
     chipList.replaceChildren();
     inputs.forEach(function (input) {
       var label = input.labels?.[0]?.querySelector('span')?.textContent ||
         input.closest('.lead-view-extra-filter')?.querySelector('.filter-label')?.textContent ||
-        { leadListKeyword: '关键词', leadDispatchOriginFilter: '记录来源', leadDispatchReasonFilter: '处理原因' }[input.id] ||
+        { leadListKeyword: '关键词', leadDispatchOriginFilter: '记录来源', leadDispatchReasonFilter: '处理原因', leadListStore: '意向门店（经销商）' }[input.id] ||
         input.labels?.[0]?.textContent.trim() || '筛选';
-      var value = input.selectedOptions?.[0]?.textContent.trim() || input.value.trim();
+      var value = input.dataset?.label || input.selectedOptions?.[0]?.textContent.trim() || input.value.trim();
       var chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'lead-filter-chip';
@@ -1119,12 +1124,30 @@
       };
       chipList.appendChild(chip);
     });
+    if (dateFrom || dateTo) {
+      var dateChip = document.createElement('button');
+      dateChip.type = 'button'; dateChip.className = 'lead-filter-chip';
+      dateChip.textContent = '接收日期 · ' + (dateFrom || '不限') + ' 至 ' + (dateTo || '不限') + ' ×';
+      dateChip.setAttribute('aria-label', '清除接收日期筛选');
+      dateChip.onclick = function () {
+        document.getElementById('leadReceivedFrom').value = '';
+        document.getElementById('leadReceivedTo').value = '';
+        filterClueList();
+      };
+      chipList.appendChild(dateChip);
+    }
   }
 
   function filterClueList(preservePage) {
     var tbody = document.getElementById('clue-tbody');
     if (!tbody) return;
     if (preservePage !== true) leadListPage = 1;
+    if (typeof syncLeadStoreFilter === 'function') syncLeadStoreFilter();
+    var dateValid = typeof validateLeadReceivedDate !== 'function' || validateLeadReceivedDate(false);
+    var emptyHeading = document.getElementById('leadListEmpty')?.querySelector('strong');
+    var emptyHelp = document.getElementById('leadListEmpty')?.querySelector('p');
+    if (emptyHeading) emptyHeading.textContent = dateValid ? '没有符合条件的线索' : '接收日期范围无效';
+    if (emptyHelp) emptyHelp.textContent = dateValid ? '试试清除筛选，或核对输入的线索编号。' : '请修正日期后重新查询。';
     var statusCodes = {'待处理':'1', '处理中':'2', '已下发':'3', '下发失败':'4', '仅接收':'5', '待人工处理':'6', '已锁单':'7'};
     var levelCodes = {'A级(高意向)':'A', 'B级(中意向)':'B', 'C级(低意向)':'C', 'D级(无意向)':'D'};
     var criteria = Object.fromEntries(leadListFilters.map(function (id) {
@@ -1172,7 +1195,8 @@
       var reason = row.dataset.dispatchBlocked === 'true' ? 'blocked' : row.dataset.processingReason ||
         (detail?.blacklistCheck?.includes('命中') && !detail.blacklistCheck.includes('未命中') ? 'blacklist' : '');
       var searchValues = [code, cells[0].textContent, cells[1].textContent, detail?.sourceId];
-      var matches = (!keyword || searchValues.some(function (value) { return String(value || '').toLowerCase().includes(keyword); })) &&
+      var matches = dateValid && (typeof matchesLeadStoreDate !== 'function' || matchesLeadStoreDate(row, criteria)) &&
+        (!keyword || searchValues.some(function (value) { return String(value || '').toLowerCase().includes(keyword); })) &&
         equals(criteria.leadListBrand, cells[2].textContent.trim()) &&
         equals(criteria.leadListSeries, cells[3].textContent.trim()) &&
         equals(criteria.leadListChannel, cells[5].textContent.trim()) &&

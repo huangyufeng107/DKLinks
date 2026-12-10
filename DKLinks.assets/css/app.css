@@ -3468,6 +3468,7 @@
 #page-lead-detail .dispatch-evidence-card td { padding: 12px 14px; }
 
 /* Lead list header and filter workspace. */
+#page-leads .lead-list-search-card { overflow: visible; position: relative; z-index: 5; }
 #page-leads .lead-list-page-heading {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 20px;
 }
@@ -3489,6 +3490,23 @@
 #page-leads .lead-list-secondary-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 #page-leads .lead-list-secondary-filters .filter-item { display: grid; gap: 6px; min-width: 180px; }
 #page-leads .lead-list-search-actions { margin-left: auto; }
+#page-leads #leadListPrimaryFilters > .lead-received-date { flex: 2 1 310px; }
+#page-leads .lead-date-range { display: flex; align-items: center; gap: 8px; }
+#page-leads .lead-date-range input { flex: 1; width: 0; }
+#page-leads .lead-date-range > span { flex: none; color: var(--gray-500); }
+#page-leads .lead-date-error { color: #b42318; font-size: 12px; }
+#page-leads .lead-store-picker { position: relative; min-width: 0; }
+#page-leads .lead-store-picker > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: 4px; background: #fff; cursor: pointer; font-size: 13px; list-style: none; }
+#page-leads .lead-store-picker > summary::-webkit-details-marker { display: none; }
+#page-leads .lead-store-picker > summary::after { content: '⌄'; flex: none; }
+#page-leads #leadStoreSelected { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#page-leads .lead-store-panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: min(360px, 75vw); padding: 12px; border: 1px solid var(--gray-300); border-radius: 8px; background: #fff; box-shadow: 0 8px 24px #18223022; }
+#page-leads .lead-store-panel > input { margin: 6px 0 8px; }
+#page-leads .lead-store-options { max-height: 240px; overflow: auto; }
+#page-leads .lead-store-option { display: block; width: 100%; padding: 8px; border: 0; border-radius: 4px; background: #fff; color: var(--gray-700); text-align: left; cursor: pointer; font: inherit; font-size: 13px; }
+#page-leads .lead-store-option:hover, #page-leads .lead-store-option[aria-pressed="true"] { background: var(--primary-light); color: var(--primary); }
+#page-leads .lead-store-option small { display: block; color: var(--gray-500); }
+#page-leads .lead-store-picker:focus-within > summary { outline: 2px solid #bfdbfe; outline-offset: 2px; }
 @media (max-width: 600px) {
   #page-leads .lead-list-page-actions { width: 100%; }
   #page-leads .lead-list-search-actions { width: 100%; margin: 0; }

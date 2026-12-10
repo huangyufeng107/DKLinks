@@ -1680,7 +1680,7 @@ flowchart TD
 </div>
 
 <!-- ====== 线索接收与下发配置 ====== -->
-<div class="chart-card" data-page="线索列表配置" data-op="品牌视图配置" id="interaction-79"><h2>线索列表配置 · 品牌视图配置与发布<span class="page-badge">线索列表配置</span></h2><p class="menu-path">菜单路径：线索管理 → 线索列表配置；线索列表中的配置视图按钮使用同一权限</p><div class="param-box"><strong>输入：</strong>品牌范围、查询条件、默认列表列；字段候选来自启用的公共字段和本品牌字段。<br><strong>输出：</strong>该范围已发布视图；线索列表切换品牌后使用对应条件和列，个人偏好只在允许列中生效。当前原型仅保存在浏览器本地。</div><pre class="mermaid">flowchart TD
+<div class="chart-card" data-page="线索列表配置" data-op="品牌视图配置" id="interaction-79"><h2>线索列表配置 · 品牌视图配置与发布<span class="page-badge">线索列表配置</span></h2><p class="menu-path">菜单路径：线索管理 → 线索列表配置；线索列表中的配置视图按钮使用同一权限</p><div class="param-box"><strong>输入：</strong>品牌范围、查询条件、默认列表列；字段候选来自启用的公共字段和本品牌字段；内置“意向门店（经销商）”“接收日期”可选且默认不勾选，日期范围整体配置；列表列独立。<br><strong>输出：</strong>该范围已发布视图；线索列表切换品牌后使用对应条件和列，个人偏好只在允许列中生效。当前原型仅保存在浏览器本地。</div><pre class="mermaid">flowchart TD
  A["用户进入线索列表配置"] --> P{"有 clue:list-view-config 权限？"}
  P -->|否| X["隐藏入口并拒绝访问或发布"]
  P -->|是| B["选择全部品牌或目标品牌"]
@@ -1691,7 +1691,12 @@ flowchart TD
  E -->|是| G["发布配置"]
  G --> H["线索列表切换品牌并应用视图"]
  H --> I["用户在允许列内调整个人显隐"]
- H --> J["组合筛选，导出匹配的全部分页和可见列"]
+ H --> J["搜索并单选意向门店，填写接收日期范围"]
+ J --> V{"日期范围有效？"}
+ V -->|否| W["提示开始不能晚于结束，阻止查询与导出"]
+ V -->|是| Q["组合现有条件查询，重算数量与分页"]
+ Q --> O["导出全部匹配分页和可见列"]
+ H --> R["取消配置的条件清空值与标签"]
  D --> K["放弃修改，恢复已发布配置"]
 </pre></div>
 <div class="chart-card" data-page="线索接收与下发配置" data-op="接收字段" id="interaction-67">
