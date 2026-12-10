@@ -274,7 +274,7 @@ html { scrollbar-gutter: stable; }
         </div>
         <div class="section-note"><strong>配置与下发独立校验：</strong>号码检测可独立配置和启用，只校验明确状态的处理动作是否完整，不依赖下发映射。字典新增状态未配置处理动作时，检测转为待补齐并重新启用；缺少下发映射不关闭检测。下发时仅使用已启用且有效的映射；未配置或已停用号码状态映射时省略该字段。厂商明确必传的字段在该品牌下发环节校验，不限制检测配置。命中停止下发的线索不进入厂商下发节点。</div>
         <div class="section-note">外呼分支按本条有效处理策略执行；本期仅AI外呼。项目关闭AI培育时，不创建AI任务，继续既有厂商下发判断。无已发布项目策略时沿用可用品牌默认。品牌 AI 能力关闭时跳过本环节，继续后续判断。仍开启 AI 能力但必要配置缺失时，按前置策略校验暂停。进入 FLOW-003 后，“继续厂商下发”回到本图的门店确定节点；“仅接收不下发”直接终结；“转人工处理”先暂停自动下发，进入 FLOW-003 人工处理闭环，人工确认下发后同样进入门店确定，再安排下发。</div></div></details>
-<details class="card scene-detail" id="FLOW-001-import"><summary>批量导入与统一接收</summary><div class="scene-detail-body"><p class="lead">运营选择品牌和原供应商，上传按接收字段生成的 Excel 模板。通过表格校验的行，经运营确认后由正式服务核验导入权限，携带原来源线索 ID 和适用的 SmartCode，逐条进入统一接收流程。</p>
+<details class="card scene-detail" id="FLOW-001-import"><summary>批量导入与统一接收</summary><div class="scene-detail-body"><p class="lead">运营选择品牌后上传 Excel。每条线索使用行内供应商编码，留空时使用弹窗所选供应商。通过表格校验的行，经运营确认后由正式服务核验导入权限，携带原来源线索 ID 和适用的 SmartCode，逐条进入统一接收流程。</p>
   <table class="tables"><thead><tr><th>环节</th><th>处理结果</th></tr></thead><tbody>
     <tr><td>表格校验失败</td><td>记录原文件行号、来源线索 ID 和原因，供运营下载修正。</td></tr>
     <tr><td>正式接收判断</td><td>沿用来源线索 ID 防重及适用的排期、供应商和门店范围校验，返回接收或拒绝结果。</td></tr>
@@ -365,7 +365,7 @@ html { scrollbar-gutter: stable; }
 </svg>
 </div>
         <div class="section-note">以 60%／40% 为例，一轮 10 个名额。前 6 个优先分给高转化组，后 4 个优先分给低转化组。计划组无可用门店时可转到有店的其他组，下一个名额仍按原计划分组。符合条件的新店从后续名额开始参与轮流。</div>
-        <p class="scene-related"><a href="#FLOW-001-dispatch-routing">返回门店下发规则</a> · <a href="../需求说明/按量付费排期_供应商达标停发与门店下发_需求说明.html#ratio">查看比例名额示例</a></p></div></details>
+        <p class="scene-related"><a href="#FLOW-001-dispatch-routing">返回门店下发规则</a> · <a href="../需求说明/04_按量付费排期_供应商达标停发与门店下发_需求说明.html#ratio">查看比例名额示例</a></p></div></details>
 <details class="card scene-detail" id="FLOW-001-policy-rules"><summary>排期策略读取</summary><div class="scene-detail-body"><table class="tables"><thead><tr><th>判断</th><th>处理结果</th></tr></thead><tbody><tr><td>排期归属与可执行状态</td><td>按SmartCode、账号、品牌及接收时间核对归属。符合既有接收规则且无适用排期的，按既有品牌流程处理；匹配资料冲突、已结束或已停用的项目，不伪装为“无排期”绕过限制。</td></tr><tr><td>策略来源</td><td>有已发布项目策略时，按项目开关和品牌可用能力计算有效环节。草稿只用于编辑；未发布项目策略时沿用可用品牌默认和适用去重规则。</td></tr><tr><td>品牌能力关闭或去重规则不可用</td><td>对应项目环节转为关闭或不执行，新线索跳过该环节，继续后续判断。品牌能力恢复后，项目仍保持关闭或不执行，由运营显式开启并发布。</td></tr><tr><td>已开启环节的必要配置不完整</td><td>号码检测的状态动作缺失，或 AI 外呼的必要配置不完整时，按配置故障提示处理。已发布策略因此暂停时，补齐后核对并重新发布。</td></tr><tr><td>接收去重</td><td>有效策略为不执行时跳过去重规则；执行时再判断命中及规则动作。来源ID防重、请求幂等与黑名单不因此取消。</td></tr><tr><td>号码状态检测</td><td>有效策略关闭时跳过；开启且品牌能力、状态处理规则可用时检测。项目不能启用品牌未开放能力。实际检测结果沿用品牌状态动作；号码服务异常UNKNOWN兜底与品牌依赖失效是不同情况。</td></tr><tr><td>AI培育</td><td>有效策略关闭时跳过；开启且必要配置通过后进入 FLOW-003。必要配置不完整时提示核查。</td></tr><tr><td>历史快照与恢复</td><td>记录排期归属、策略来源／版本、环节结果及原因；后续草稿或配置变化不改写已有任务快照。</td></tr></tbody></table><p class="scene-related">配置与发布：<a href="#FLOW-004-policy-flow">FLOW-004 · 排期处理策略配置与发布</a>；达标停发：<a href="#FLOW-001-supplier-gate">FLOW-001 · 供应商达标判断</a>。此处补齐业务文档衔接，不代表接收服务已完成接入。</p></div></details>
 <details class="card scene-detail" id="FLOW-001-number-logic"><summary>号码状态检测</summary><div class="scene-detail-body"><p class="lead">用于判断号码是否适合继续处理。检测规则与向厂商传递检测结果分别配置；没有下发字段映射，也能保存并启用号码检测。</p>
         <div class="rule-guide" aria-labelledby="phone-status-logic-title">
@@ -647,7 +647,7 @@ html { scrollbar-gutter: stable; }
 </g>
 </svg></div><p class="scene-related">运行链路：<a href="#FLOW-001-flow">FLOW-001 线索接收与下发</a> · <a href="#FLOW-004-rules">查看保存校验规则</a> · <a href="#FLOW-009-source-breakdown">查看投放后锁单与报表核对</a></p></section>
 <section class="card" id="FLOW-004-rules"><h2>关键规则</h2><table class="tables"><thead><tr><th style="width:20%">业务环节</th><th>处理规则与边界</th></tr></thead><tbody><tr><td>基础资料</td><td>品牌与车系、门店及区域关系是排期候选的数据来源；缺少资料先维护，不能在流程图中虚构新的品牌或门店。</td></tr><tr><td>排期保存</td><td>名称、起止时间、关联车系和供应商为基础配置。每家供应商须有账号及 SmartCode，同一排期内账号 ID 和 SmartCode 不可重复，SmartCode 不跨排期复用。预算或锁单量按支付方式校验。</td></tr><tr><td>结算方式</td><td>CPL 和 CPQL 填商机成本价和销售价，CPO 填锁单成本价和销售价，CPS 填交车成本价和销售价。CPL、CPS 沿用既有配置，跳过本次新增的支付与目标及门店下发配置。</td></tr><tr><td>支付与目标</td><td>CPQL、CPO 须选择支付方式。预充值按总预算分配，按量付费按项目锁单目标分配，两种模式分别校验供应商分配合计。编辑已创建排期时沿用原支付方式。</td></tr>
-<tr><td>门店规则</td><td>选定支付方式后配置一发一或一发多。按量付费的一发多以派生门店数为上限，原传门店另计。指定门店、随机及按比例分配各有候选范围，详见<a href="../需求说明/按量付费排期_供应商达标停发与门店下发_需求说明.html#supplier-lock-goal-multi">门店下发规则</a>。</td></tr><tr><td>SmartCode 映射</td><td>原编码可以配置多行车系、排期、新编码和比例关系；比例合计、冲突及实际解析执行规则尚待明确，不在本图补写自动分流或扣费规则。</td></tr></tbody></table></section>
+<tr><td>门店规则</td><td>选定支付方式后配置一发一或一发多。按量付费的一发多以派生门店数为上限，原传门店另计。指定门店、随机及按比例分配各有候选范围，详见<a href="../需求说明/04_按量付费排期_供应商达标停发与门店下发_需求说明.html#supplier-lock-goal-multi">门店下发规则</a>。</td></tr><tr><td>SmartCode 映射</td><td>原编码可以配置多行车系、排期、新编码和比例关系；比例合计、冲突及实际解析执行规则尚待明确，不在本图补写自动分流或扣费规则。</td></tr></tbody></table></section>
 <section class="card" id="FLOW-004-acceptance"><h2>验收清单</h2><div class="reading-table"><table class="tables"><thead><tr><th scope="col">验证场景</th><th scope="col">怎么操作</th><th scope="col">到哪里看</th><th scope="col">通过标准</th></tr></thead><tbody>
   <tr><th scope="row">结算与分配</th><td>分别新建 CPL、CPS 和 CPQL／CPO 排期，并用不等于项目目标的分配量尝试保存。</td><td>排期管理 → 新增排期</td><td>CPQL／CPO 显示适用的支付与目标，按量付费分配合计须等于项目目标。CPL／CPS 跳过新增配置。</td></tr>
   <tr><th scope="row">草稿与发布</th><td>更改已开放的一个处理环节，先保存草稿，再核对并发布。</td><td>排期管理 → 处理策略</td><td>草稿保留在编辑状态；只有发布后更新当前策略版本。</td></tr>

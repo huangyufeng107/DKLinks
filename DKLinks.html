@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="DKLinks.assets/css/app.css?v=20261210-v127">
-<link rel="stylesheet" href="DKLinks.assets/css/lead-import.css?v=20261112-3">
+<link rel="stylesheet" href="DKLinks.assets/css/lead-import.css?v=20261210-import-supplier">
 <link rel="stylesheet" href="DKLinks.assets/css/sms-rules.css?v=20261124-sms-records">
 <link rel="stylesheet" href="DKLinks.assets/css/docs-navigation.css?v=20261020-modal-offset">
-<script defer src="DKLinks.assets/js/docs-navigation.js?v=20261210-v127"></script>
+<script defer src="DKLinks.assets/js/docs-navigation.js?v=20261210-v127-import"></script>
 <style>
 /* ===== 锁单排查（局部样式） ===== */
 .lock-rule-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; margin: 0 3px 3px 0; border-radius: 5px; background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 700; }
@@ -2749,6 +2749,10 @@ X-Signature = HmacSHA256(
           <div class="detail-item">
             <div class="detail-label">来源线索ID</div>
             <div class="detail-value"><code id="leadDetailSourceId">DCC_20260514_001</code></div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">获客渠道</div>
+            <div class="detail-value" id="leadDetailSourceChannel">未传</div>
           </div>
           <div class="detail-item">
             <div class="detail-label">线索等级</div>
@@ -6491,16 +6495,17 @@ X-Signature = HmacSHA256(
     <details class="lead-import-guide">
       <summary>操作说明</summary>
       <ol>
-        <li><strong>选择来源。</strong> 每个文件对应一个品牌和一家原供应商。</li>
-        <li><strong>填写模板。</strong> 按「字段说明」填写「线索数据」，保留前两行。沿用原来源线索 ID，手机号和门店编码按文本填写。</li>
+        <li><strong>选择品牌。</strong> 供应商可以在弹窗选择，也可以在模板里逐行填写编码。</li>
+        <li><strong>填写模板。</strong> 按「字段说明」填写「线索数据」，保留前两行。获客渠道可逐行填写，选填。沿用原来源线索 ID，手机号和门店编码按文本填写。</li>
         <li><strong>校验并提交。</strong> 提交通过校验的行，失败行可下载，修正后重新上传。正式环境可在线索详情查看后续处理和下发进度。</li>
       </ol>
     </details>
     <section class="lead-import-source" aria-label="线索来源与模板">
       <div class="lead-import-grid">
         <label>线索品牌 <span class="lead-import-required">*</span><select class="filter-select" id="leadImportBrand"></select></label>
-        <label>原供应商 <span class="lead-import-required">*</span><select class="filter-select" id="leadImportSource"></select></label>
+        <label>线索归属供应商（选填）<select class="filter-select" id="leadImportSource" aria-describedby="leadImportSourceHint"></select></label>
       </div>
+      <p class="form-hint" id="leadImportSourceHint">模板填了供应商编码时以该行为准，留空时使用这里选择的供应商。DNDC 自有线索使用已开通的 DNDC 账号。</p>
       <div class="lead-import-actions">
         <button class="btn btn-secondary" type="button" id="leadImportTemplate">下载品牌模板</button>
         <button class="btn btn-secondary" type="button" id="leadImportDemo">载入东风日产示例</button>
@@ -6518,7 +6523,7 @@ X-Signature = HmacSHA256(
         <h3 id="leadImportResultTitle">校验结果</h3>
         <button class="btn btn-secondary btn-sm" type="button" id="leadImportErrors" hidden>下载失败行</button>
       </div>
-      <div class="lead-import-table"><table><thead><tr><th scope="col">Excel 行号</th><th scope="col">来源线索 ID</th><th scope="col">结果</th><th scope="col">原因</th></tr></thead><tbody id="leadImportRows"></tbody></table></div>
+      <div class="lead-import-table"><table><thead><tr><th scope="col">Excel 行号</th><th scope="col">来源线索 ID</th><th scope="col">线索归属供应商</th><th scope="col">获客渠道</th><th scope="col">结果</th><th scope="col">原因</th></tr></thead><tbody id="leadImportRows"></tbody></table></div>
     </section>
   </div>
   <footer class="modal-footer">
@@ -6561,7 +6566,7 @@ X-Signature = HmacSHA256(
 <script src="DKLinks.assets/js/supplier-dispatch-logs.js?v=20261118-lead-ops"></script>
 <script src="DKLinks.assets/js/schedule-supplier-goals.js?v=lock-entry-link"></script>
 <script src="DKLinks.assets/js/lead-policy-evidence.js?v=20261104-brand-manual-demo"></script>
-<script src="DKLinks.assets/js/custom-fields.js?v=20261201-test-drive-fields"></script>
+<script src="DKLinks.assets/js/custom-fields.js?v=20261210-import-channel"></script>
 <script src="DKLinks.assets/js/ai-call-records.js?v=20261124-sms-review"></script>
 <script src="DKLinks.assets/js/lead-trace.js?v=20261118-lead-ops"></script>
 <script src="DKLinks.assets/js/manual-dispatch-review.js?v=20261118-lead-ops"></script>
@@ -6573,8 +6578,8 @@ X-Signature = HmacSHA256(
 <script src="DKLinks.assets/js/outbound-config-tabs.js?v=20261022-four-tabs"></script>
 <script src="DKLinks.assets/js/outbound-flow-walkthrough.js?v=20261021-nissan-flow-data"></script>
 <script src="DKLinks.assets/js/lead-intercept-smartcode.js?v=20261027-regression-close"></script>
-<script src="DKLinks.assets/js/lead-view-config.js?v=20261210-v127"></script>
-<script defer src="DKLinks.assets/js/lead-import.js?v=20261112-2"></script>
+<script src="DKLinks.assets/js/lead-view-config.js?v=20261210-import-channel"></script>
+<script defer src="DKLinks.assets/js/lead-import.js?v=20261210-import-supplier"></script>
 <script src="DKLinks.assets/js/schedule-policy.js?v=20261116-brand-readonly"></script>
 
 

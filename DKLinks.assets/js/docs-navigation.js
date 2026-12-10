@@ -42,13 +42,13 @@
 
   const tabs = [
     ['prototype', '产品原型', './DKLinks.html'],
-    ['requirements', '需求说明', 'DKLinks.assets/docs/需求说明/index.html?v=20261210-v127'],
+    ['requirements', '需求说明', 'DKLinks.assets/docs/需求说明/index.html?v=20261210-v127-import'],
     ['system-blueprint', '技术参考 · 系统蓝图', 'DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261201-test-drive-fields'],
-    ['function-doc', '功能说明', 'DKLinks.assets/docs/核心文档/DKLinks_功能说明.html?v=20261210-v127'],
-    ['interaction', '页面交互图', 'DKLinks.assets/docs/核心文档/DKLinks_页面交互图.html?v=20261210-v127'],
-    ['business-flow', '业务流程', 'DKLinks.assets/docs/核心文档/DKLinks_业务流程.html?v=20261201-test-drive-fields'],
-    ['feature-list', '功能点清单', 'DKLinks.assets/docs/核心文档/DKLinks_功能点清单.html?v=20261210-v127'],
-    ['version-log', '版本日志', 'DKLinks.assets/docs/核心文档/DKLinks_版本日志.html?v=20261210-v127']
+    ['function-doc', '功能说明', 'DKLinks.assets/docs/核心文档/DKLinks_功能说明.html?v=20261210-v127-import'],
+    ['interaction', '页面交互图', 'DKLinks.assets/docs/核心文档/DKLinks_页面交互图.html?v=20261210-v127-import'],
+    ['business-flow', '业务流程', 'DKLinks.assets/docs/核心文档/DKLinks_业务流程.html?v=20261210-v127-import'],
+    ['feature-list', '功能点清单', 'DKLinks.assets/docs/核心文档/DKLinks_功能点清单.html?v=20261210-v127-import'],
+    ['version-log', '版本日志', 'DKLinks.assets/docs/核心文档/DKLinks_版本日志.html?v=20261210-v127-import']
   ];
   const primaryTabs = ['prototype', 'function-doc', 'business-flow', 'version-log'];
   const primaryTabFor = {

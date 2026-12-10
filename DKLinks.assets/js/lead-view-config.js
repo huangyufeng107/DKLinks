@@ -176,6 +176,7 @@
   };
   function fieldValue(row, f) {
     var code = row.dataset?.leadCode || row.cells[0].querySelector('code')?.textContent.trim() || row.cells[0].textContent.trim();
+    if (f.field?.key === 'source_channel') return row.dataset.sourceChannel || '—';
     if (f.testDrive) return window.getLeadTestDriveField(window.getLeadTestDriveResult(code), f.field.key);
     if (f.key === 'policy:schedule') { if (row.dataset?.scheduleName) return row.dataset.scheduleName; var snapshot = window.LeadPolicyEvidence.get(code); return snapshot ? snapshot.scheduleName : '未记录'; }
     var examples = {
@@ -317,6 +318,8 @@
         if (item.i === 1) {
           out.push((cell.querySelector('strong') || cell).textContent.trim());
           var phone = cell.querySelector('div:last-child'); out.push(phone ? phone.textContent.trim() : '');
+        } else if (item.th.dataset.columnKey === 'field:source_channel') {
+          out.push(row.dataset.sourceChannel || '');
         } else {
           var value = cell ? cell.textContent.trim() : '';
           out.push(testDriveKeys.includes(item.th.dataset.columnKey) && value === '—' ? '' : value);

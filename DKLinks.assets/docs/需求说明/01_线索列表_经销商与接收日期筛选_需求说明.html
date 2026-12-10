@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>01 线索列表：经销商与接收日期筛选 · 需求说明</title>
+  <style>
+    :root{font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#182230;background:#faf8ff}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:24px 24px 56px}header,section{padding:24px 28px;margin:18px 0;border:1px solid #d5e4fb;border-radius:10px;background:#fff}header{background:#eff6ff}h1,h2,h3{line-height:1.4;margin:0 0 12px}h1{font-size:26px}h2{font-size:20px}h3{font-size:16px;margin-top:18px}p,ul,ol{margin:10px 0}a{color:#175cd3}code{font-size:13px;overflow-wrap:anywhere}.meta{font-size:13px;color:#64748b}.notice{padding:12px 16px;border-left:4px solid #eaaa08;background:#fffaeb;border-radius:4px}.table-wrap{overflow:auto}table{width:100%;min-width:660px;border-collapse:collapse;margin:12px 0}th,td{padding:12px 14px;border:1px solid #e2e8f0;vertical-align:top;text-align:left;font-size:14px}th{background:#f6f8fc;white-space:nowrap}nav{display:flex;flex-wrap:wrap;gap:8px 20px}blockquote{margin:12px 0;padding:10px 16px;background:#f8fafc;border-left:3px solid #cbd5e1}.muted{color:#64748b}a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}@media(max-width:700px){main{padding:16px}header,section{padding:18px}h1{font-size:23px}}@media print{body{background:#fff}main{max-width:none;padding:0}header,section{break-inside:auto}nav{display:none}a{color:inherit}}
+  </style>
+</head>
+<body><main>
+  <a href="index.html">← 返回需求目录</a>
+  <header>
+    <h1>01 线索列表：经销商与接收日期筛选</h1>
+    <p>在线索列表配置中增加两个可选查询条件，按配置范围发布后生效，支持运营查询并导出某家经销商在指定日期内的线索。</p>
+    <p class="meta">v1.2.7 · 本地原型已更新，待实屏验收 · 2026-12-10</p>
+    <div class="notice"><strong>本需求已纳入 v1.2.7，按用户指示更新本地原型与功能文档；生产接口尚未实施。</strong>原型沿用“经销商＝意向门店、日期＝接收日期”的本轮口径；独立运营确认仍待补充，不以原型实现替代业务批准。本文保留研发规则及验收依据。</div>
+  </header>
+  <nav aria-label="文档目录"><a href="#background">诉求与现状</a><a href="#scope">范围与配置</a><a href="#rules">查询规则</a><a href="#engineering">研发说明</a><a href="#acceptance">验收场景</a><a href="#open-items">待确认与评审</a></nav>
+  <section id="background">
+    <h2>1. 运营诉求与现有能力</h2>
+    <blockquote>“线索查询这里，能加多两个筛选条件不，按经销商查询，和按日期查询。”</blockquote>
+    <p>目标用户为有线索查询权限的运营人员。目标场景是定位某家经销商在指定日期内的线索，并结合品牌、线索状态等条件核查和导出。</p>
+    <ul>
+      <li>现有线索列表已展示“意向门店”“接收时间”，两者也已经是默认列表列的可配置项，无需新增重复列。</li>
+      <li>现有“线索列表配置”支持分别配置查询条件与默认列表列，选择公共视图或具体品牌，发布后在线索列表生效；目前查询条件可选项尚未包含这两项。</li>
+      <li>现有列表已有组合筛选、重置、筛选条件标签、状态数量、分页和导出；当前导出读取全部筛选结果，不限当前页。</li>
+    </ul>
+    <p class="muted">上述现状来自本地静态原型及脚本核对，不能视为生产接口已具备相同能力；原型配置发布保存在当前浏览器。</p>
+  </section>
+  <section id="scope">
+    <h2>2. 轻量范围与配置方式</h2>
+    <div class="table-wrap"><table><thead><tr><th>位置</th><th>配置项</th><th>发布后的行为</th></tr></thead><tbody>
+      <tr><td>线索列表配置 → 查询条件</td><td>意向门店（经销商）</td><td>勾选后展示可搜索的门店单选框，默认“全部”。</td></tr>
+      <tr><td>线索列表配置 → 查询条件</td><td>接收日期</td><td>勾选后展示开始日期至结束日期；两个输入作为一个整体配置项，默认不限。</td></tr>
+      <tr><td>线索列表配置 → 默认列表列</td><td>沿用意向门店、接收时间</td><td>列显隐与查询条件独立配置。隐藏列表列不关闭筛选能力，启用筛选不强制显示对应列。</td></tr>
+    </tbody></table></div>
+    <ol>
+      <li>沿用现有配置权限。管理员选择公共视图或具体品牌，勾选所需条件，点击“发布配置”后生效；未发布修改不影响列表，放弃修改恢复已发布配置。</li>
+      <li>公共视图与各品牌视图分别维护，沿用现有规则；本次不新增公共配置自动覆盖或继承到各品牌的逻辑。</li>
+      <li>已有配置以及尚无配置时的默认视图均不自动勾选两项新条件；由管理员按运营需要启用，保持既有使用习惯。</li>
+      <li>启用后放在线索列表首屏筛选区，与品牌等条件并列，空间不足时自然换行。</li>
+      <li>取消勾选并发布后，列表再次应用配置时隐藏控件并清空其筛选值；清除筛选标签，重新计算结果并回到第 1 页，避免隐藏条件继续生效。</li>
+    </ol>
+    <p><strong>配置的是筛选项是否展示。</strong>经销商候选值读取现有门店资料，不在线索列表配置中另建枚举维护入口；日期使用日期范围控件。</p>
+    <p>本次不增加经销商多选、日期类型切换、快捷日期、筛选方案保存，也不改动线索分配、下发、锁单等业务规则。</p>
+  </section>
+  <section id="rules">
+    <h2>3. 字段口径与查询规则</h2>
+    <h3>3.1 意向门店（经销商）</h3>
+    <ul>
+      <li>建议按每条线索当前记录的“意向门店”关联 ID 精确筛选；名称和编码仅用于检索与展示，不按名称模糊匹配线索。</li>
+      <li>下拉支持按门店名称或编码搜索，选项展示“名称（编码）”。仅提供当前用户有权查询的门店；选择品牌后进一步限定为该品牌。</li>
+      <li>切换品牌时清空不适用的门店选择并更新候选。历史停用但仍有关联线索的门店在权限范围内应可搜索，并标记“已停用”。</li>
+      <li>未选门店时不增加门店条件；无意向门店的线索仍可出现。选定门店后，无门店关联的线索不匹配。</li>
+      <li>“意向门店”与“实际下发门店”“意向试驾门店”分别处理。本次不增加跨下发记录的查找，也不改变一发多记录的现有展示方式。</li>
+    </ul>
+    <h3>3.2 接收日期</h3>
+    <ul>
+      <li>建议按现有“接收时间”查询，日期按系统业务时区解释。默认两端为空；仅填开始日期表示从当日零点起，仅填结束日期表示截至该日结束。</li>
+      <li>开始与结束可以是同一天，包含当日全天。开始日期晚于结束日期时提示“开始日期不能晚于结束日期”，阻止查询及导出，并保留输入供修正。</li>
+      <li>有日期条件时，缺少接收时间的记录不匹配，不用来源时间、创建时间或下发时间替代；没有日期条件时不额外排除。</li>
+    </ul>
+    <h3>3.3 与现有列表行为衔接</h3>
+    <ul>
+      <li>新条件与关键词、品牌、状态、来源及当前排期范围等现有约束取交集。沿用现有筛选触发方式及“查询”按钮；条件生效后回到第 1 页。</li>
+      <li>状态标签数量在应用其他条件后，沿用现有按状态统计口径；列表总数与分页对应当前完整筛选结果。</li>
+      <li>当前条件区显示门店标签和日期范围标签。清除门店标签解除门店条件；清除日期标签同时清空日期两端。“重置”清空新条件，保留原有入口上下文规则。</li>
+      <li>导出当前筛选范围内的全部记录，沿用现有导出列设置及权限。无结果时沿用列表空态，导出提示“当前筛选没有可导出的线索”。</li>
+      <li>门店候选加载失败时提示“门店加载失败，请重试”，保留其他输入；查询或导出失败沿用对应错误反馈，不能用旧结果冒充本次成功结果。</li>
+    </ul>
+  </section>
+  <section id="engineering">
+    <h2>4. 研发实施说明</h2>
+    <div class="table-wrap"><table><thead><tr><th>影响面</th><th>最小改动</th></tr></thead><tbody>
+      <tr><td>配置模型</td><td>增加两个内置可选查询项，复用现有配置范围、权限、草稿与发布流程。兼容旧配置缺少新键的情况，按未启用处理，不改写已有列配置。</td></tr>
+      <tr><td>筛选控件</td><td>门店使用搜索单选，接收日期使用范围控件。现有通用日期字段只有单日期输入，不能只加配置项后直接复用该控件及文本匹配逻辑。</td></tr>
+      <tr><td>查询与导出</td><td>优先扩展现有查询接口，门店、日期与原有条件共同提交。列表、数量统计、分页和导出共用筛选语义，不能只筛选当前页数据。</td></tr>
+      <tr><td>数据与权限</td><td>优先复用既有线索门店关联及接收时间，无需新建业务字段。服务端校验配置发布权限、候选门店范围和线索读取／导出范围，不能仅靠前端限制。</td></tr>
+    </tbody></table></div>
+    <h3>建议查询参数语义</h3>
+    <div class="table-wrap"><table><thead><tr><th>候选参数</th><th>含义与约束</th></tr></thead><tbody>
+      <tr><td><code>storeId</code></td><td>选定意向门店的唯一 ID；未选择时不传，不能以名称替代。</td></tr>
+      <tr><td><code>receivedAtFrom</code></td><td>开始日期在业务时区的零点，包含该边界。</td></tr>
+      <tr><td><code>receivedAtToExclusive</code></td><td>结束日期次日零点，不包含该边界。使用“≥开始时间、＜结束边界”覆盖完整结束日。</td></tr>
+    </tbody></table></div>
+    <p>以上为建议语义，非已核验接口契约；真实参数名、时间格式、时区及接口地址由研发沿用现有规范核定。若系统采用北京时间，选择 2026-12-01 至 2026-12-10，对应区间为北京时间 <code>[2026-12-01 00:00:00, 2026-12-11 00:00:00)</code>。</p>
+    <p>前端改动定位：<code>lead-view-config.js</code> 增加可选项、默认兼容及发布应用；<code>region-management.js</code> 衔接筛选、重置、标签、分页和统计；<code>DKLinks.html</code> 增加控件。导出继续复用现有筛选结果入口。研发需检查历史门店关联和接收时间可查询性，并按真实查询量评估索引，无需预先扩大成数据迁移项目。</p>
+  </section>
+  <section id="acceptance">
+    <h2>5. 可执行验收场景</h2>
+    <div class="table-wrap"><table><thead><tr><th>编号</th><th>操作／条件</th><th>预期结果</th></tr></thead><tbody>
+      <tr><td>AC-01</td><td>打开旧配置或无保存配置的视图</td><td>两项新条件可选但默认未勾选，原查询和列设置保持原样。</td></tr>
+      <tr><td>AC-02</td><td>勾选两项后暂不发布／放弃；随后勾选并发布</td><td>未发布不影响列表；放弃恢复旧配置；发布后对应范围展示两个筛选项。</td></tr>
+      <tr><td>AC-03</td><td>仅为某品牌发布新条件，再查看公共视图和其他品牌</td><td>各范围独立生效，不自动覆盖其他范围。</td></tr>
+      <tr><td>AC-04</td><td>隐藏意向门店或接收时间列，同时启用对应查询项</td><td>查询项仍正常生效，列配置与查询条件相互独立。</td></tr>
+      <tr><td>AC-05</td><td>搜索门店名称／编码，选择存在同名门店的一个候选</td><td>候选展示编码，结果只匹配选中 ID；已停用且有关联线索的授权门店仍可查。</td></tr>
+      <tr><td>AC-06</td><td>已有门店条件时切换至不适用的品牌</td><td>清空门店选择和对应标签，候选、列表及数量重新计算。</td></tr>
+      <tr><td>AC-07</td><td>起止为同一天；记录分别位于当日零点、日内末尾和次日零点</td><td>包含当日记录，排除次日零点；仅填一端时按单边界过滤。</td></tr>
+      <tr><td>AC-08</td><td>开始日期晚于结束日期，尝试查询或导出</td><td>提示日期错误，阻止执行，保留已填条件。</td></tr>
+      <tr><td>AC-09</td><td>门店、日期、品牌、状态等组合查询，结果超过一页</td><td>条件取交集，页码回到 1，状态数量、总数及各页记录一致；导出全部匹配记录。</td></tr>
+      <tr><td>AC-10</td><td>清除日期标签／点击重置；或取消配置勾选并发布后重新应用视图</td><td>相关值与标签清空，不残留隐藏条件，结果及分页更新。</td></tr>
+      <tr><td>AC-11</td><td>无匹配结果、无意向门店或无接收时间的记录</td><td>无结果展示空态并阻止空导出；缺失值按第 3 节规则参与过滤。</td></tr>
+      <tr><td>AC-12</td><td>无配置权限发布；查询或导出越权门店；候选加载失败</td><td>服务端拒绝越权操作，不泄露候选或线索；加载失败显示错误及重试入口。</td></tr>
+    </tbody></table></div>
+  </section>
+  <section id="open-items">
+    <h2>6. 待确认项与交付边界</h2>
+    <p><strong>运营确认：</strong>“经销商”是否指线索的意向门店，“日期”是否指平台接收日期？若实际诉求为“下发给哪家门店、哪天下发”，需改用下发记录和下发时间，并重新评估一发多匹配及结果去重，不能直接套用本文建议口径。</p>
+    <p><strong>建议确认话术：</strong>计划在线索列表配置增加“意向门店（经销商）”和“接收日期”两个可选查询条件。按品牌勾选并发布后，可与现有条件组合查询并导出。门店按线索意向门店查，日期按平台接收时间查，请确认这两个口径是否符合日常查数需要。</p>
+    <ul>
+      <li><strong>产品评审：</strong>配置入口、查询操作、默认兼容、异常反馈及验收已在本文明确；字段业务口径仍待运营确认。</li>
+      <li><strong>工程评审：</strong>可优先扩展现有数据与查询机制；真实字段、业务时区、历史关联及服务端权限需研发核定，当前没有接口联调或生产实施完成的证据。</li>
+      <li><strong>交付状态：</strong>v1.2.7 已更新配置、门店及日期组合查询、筛选标签、分页和导出保护，以及版本日志、功能说明、功能清单和既有交互说明。脚本及文档验证见版本记录；浏览器实屏及生产接口验收尚未完成。历史演示行缺少真实门店关联时使用 DEMO 样例编码，不能据此推导生产 ID。</li>
+    </ul>
+    <p>版本追溯：<a href="../核心文档/DKLinks_版本日志.html#version-127">v1.2.7 版本日志</a> · <a href="../核心文档/DKLinks_功能说明.html#lead-store-date-query">现行功能与验收</a> · 现状参考：<a href="../../../DKLinks.html">产品原型（线索列表／线索列表配置）</a> · <a href="index.html">需求目录</a></p>
+  </section>
+</main></body></html>

@@ -80,8 +80,8 @@
 .lead-import-upload input:disabled::file-selector-button { cursor: default; }
 .lead-import-dialog [hidden] { display: none !important; }
 .lead-import-table th:nth-child(1) { width: 84px; }
-.lead-import-table th:nth-child(2) { width: 31%; }
-.lead-import-table th:nth-child(3) { width: 110px; }
+.lead-import-table th:nth-child(2), .lead-import-table th:nth-child(3) { width: 20%; }
+.lead-import-table th:nth-child(5) { width: 100px; }
 .lead-import-table td { vertical-align: top; }
 .lead-import-result-state {
   display: inline-block;

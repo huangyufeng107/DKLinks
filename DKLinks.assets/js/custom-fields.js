@@ -17,7 +17,7 @@
 
     // ===== 渠道来源 =====
     { id: 10, name: '来源线索ID', key: 'source_lead_id', type: 1, typeName: '文本', scope: 'global', scopeName: '全局', brandCode: '', brandName: '', supplierCode: '', supplierName: '', required: true, enumValues: [], defaultValue: '', placeholder: '来源线索ID', description: '来源线索ID（供应商侧唯一标识，用于去重）', sort: 10, status: 1 },
-    { id: 11, name: '来源渠道标识', key: 'source_channel', type: 1, typeName: '文本', scope: 'global', scopeName: '全局', brandCode: '', brandName: '', supplierCode: '', supplierName: '', required: false, enumValues: [], defaultValue: '', placeholder: '如：dongchedi_form', description: '来源渠道标识（如：dongchedi_form）', sort: 11, status: 1 },
+    { id: 11, name: '获客渠道', key: 'source_channel', type: 1, typeName: '文本', scope: 'global', scopeName: '全局', brandCode: '', brandName: '', supplierCode: '', supplierName: '', required: false, enumValues: [], defaultValue: '', placeholder: '如：线下活动', description: '逐行选填，填写获客方式，如线下活动、私域或平台表单。线索归属供应商在导入弹窗选择。', sort: 11, status: 1 },
     { id: 12, name: 'API Key', key: 'api_key', type: 1, typeName: '文本', scope: 'global', scopeName: '全局', brandCode: '', brandName: '', supplierCode: '', supplierName: '', required: true, enumValues: [], defaultValue: '', placeholder: '请输入 API Key', description: '来源渠道的 API Key（VARCHAR(64)，用于 OpenAPI 推送签名校验时记录本次调用使用的Key）', sort: 12, status: 1 },
 
     // ===== 购车偏好 =====
@@ -2407,6 +2407,7 @@
     setTextById('leadDetailArea', data.area);
     setTextById('leadDetailApiKey', data.apiKey);
     setTextById('leadDetailSourceId', data.sourceId);
+    setTextById('leadDetailSourceChannel', data.sourceChannel || '未传');
     setHtmlById('leadDetailLevel', data.levelHtml);
     setTextById('leadDetailReceiveTime', data.receiveTime);
     setTextById('leadDetailBrand', data.brand);

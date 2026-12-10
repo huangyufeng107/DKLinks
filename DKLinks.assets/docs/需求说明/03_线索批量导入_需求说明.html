@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>03 线索批量导入 · 需求说明</title>
+<style>
+:root{font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#182230;background:#faf8ff}body{margin:0}main{max-width:1080px;margin:auto;padding:24px}header,section{padding:20px 24px;margin:14px 0;border:1px solid #d5e4fb;border-radius:10px;background:#fff}header{background:#eff6ff}h1,h2{line-height:1.35;margin:0 0 10px}h2{font-size:19px}p,ul{margin:8px 0}a{color:#175cd3}.table-wrap{overflow:auto}table{width:100%;min-width:640px;border-collapse:collapse;margin:12px 0}th,td{padding:10px 12px;border:1px solid #d5e4fb;text-align:left;vertical-align:top}th{background:#f6f8fc}.note{padding:12px 16px;background:#fffaeb;border-left:4px solid #eaaa08}.muted{color:#64748b;font-size:13px}code{overflow-wrap:anywhere}@media(max-width:700px){main{padding:16px}header,section{padding:18px}}
+</style></head>
+<body><main>
+<a href="index.html">← 返回需求目录</a>
+<header><h1>03 线索批量导入</h1><p>运营按供应商归属补传线索，使用品牌模板保留定制字段，并逐行记录获客渠道。提交后按现有规则统一接收和处理。</p><p>获客渠道含义已确认 · DNDC 接收规则待确认 · 更新于 2026-12-10</p><p class="muted">原导入需求记录：2026-11-12；2026-12-10 已更新本地原型的获客渠道文案和展示，并完成 Excel 往返验证。</p></header>
+<section id="source-definition"><h2>运营诉求与已确认口径</h2><p>运营希望在导入模板中填写“来源渠道”。用户已明确：<strong>“来源渠道”＝“获客渠道”</strong>，用于描述线索通过什么方式获得，例如线下活动、私域或平台表单，不表示线索归属哪家供应商。</p><p>据此前沟通，帮 A 供应商补传的线索归属 A；自有或不属于其他供应商范围的线索使用 DNDC 作为供应商归属。DNDC 是否已创建、是否具备品牌接收权限及适用排期，尚需核对。</p><div class="note">获客渠道与供应商归属分别记录。每批对应一个品牌。可以选择整批的默认供应商，也可以在模板里逐行填写供应商编码。行内有编码时以该行为准。</div></section>
+<section id="import-operation"><h2>运营如何操作</h2><p>在线索列表点击「批量导入」，选择品牌后即可下载模板。供应商可在弹窗选填，也可在模板内逐行填写编码。填写线索资料及获客渠道后上传，确认提交通过校验的行。失败行可下载、修正后重传，弹窗内可展开操作说明。</p><p><strong>填写提示：</strong>帮供应商补传使用对应供应商编码，自有线索使用已开通的 DNDC 账号编码。两处均未填写或文件编码不可用时，该行提示原因。</p></section>
+<section id="acquisition-channel"><h2>字段含义与轻量方案</h2><div class="table-wrap"><table><thead><tr><th>项目</th><th>含义与填写位置</th><th>规则与状态</th></tr></thead><tbody>
+<tr><td>线索归属供应商</td><td>这条线索归属谁；可选弹窗默认值或逐行填写</td><td>文件填写 <code>supplier_code</code>，可在模板的「供应商编码」工作表查询可用编码。留空时使用弹窗所选供应商。</td></tr>
+<tr><td>获客渠道<br><code>source_channel</code></td><td>每条线索通过什么方式获得；在模板中逐行填写</td><td>复用现有“来源渠道标识”字段。使用已启用的全局选填文本字段，模板展示名为“获客渠道”，空值表示未提供。</td></tr>
+</tbody></table></div><ul>
+<li>已验证下载模板中仅有一个 <code>source_channel</code> 列，说明页标注选填。</li>
+<li>同一批线索可逐行填写获客渠道及供应商编码。渠道填写不同不改变供应商身份、来源线索 ID 防重、排期匹配及门店范围校验。</li>
+<li>渠道为空不自动填 DNDC；DNDC 是供应商归属，不是默认获客渠道。未知渠道文本也不自动创建供应商或绑定供应商。</li>
+<li>本次建议沿用文本填写，不增加渠道字典管理或自动映射。若后续需要按渠道统一统计，再单独确定枚举和历史值归并规则。</li>
+</ul><p><strong>填写示例：</strong>帮 A 补传活动线索，弹窗选择 A，模板获客渠道填“线下活动”；自有私域线索，弹窗选择 DNDC，模板获客渠道填“私域”。</p></section>
+<section id="implementation-impact"><h2>研发影响面与待确认项</h2><ul>
+<li><strong>模板及填写说明：</strong>复用 <code>source_channel</code>，用户可见名称统一为“获客渠道”；模板说明写明选填、逐行填写及其与供应商的区别。</li>
+<li><strong>存储与接收：</strong>逐行传递并保存渠道原值，不覆盖供应商、API Key 或来源线索 ID。当前原型模板可读取该字段，不等于已经验证真实接口接收、持久化或下游传递。</li>
+<li><strong>展示与导出：</strong>导入结果逐行展示渠道，模拟接收后可在线索详情的来源信息查看。列表通过配置视图添加获客渠道可选列后，可随当前可见列导出。</li>
+<li><strong>权限与兼容：</strong>供应商选择、导入及数据权限沿用既有规则；历史渠道值不重分类，不因展示名称调整改写字段编码或既有归属。若模板表头需要变化，应核对旧模板兼容，不以改名为由无条件拒绝旧文件。</li>
+</ul><p class="note"><strong>仍待确认：</strong>DNDC 自有线索是否必须填写 SmartCode 并关联有效排期，还是允许无排期接收并走品牌默认策略？当前原型按供应商、SmartCode、有效排期及门店范围检查，仅创建 DNDC 不保证能接收。填写获客渠道不绕过这些校验；未确认前不新增无排期放行规则。</p></section>
+<section id="import-acceptance"><h2>接收与验收</h2><ul>
+<li>同一批对应一个品牌，可包含不同归属的线索。模板包含启用的公共接收字段和当前品牌字段。</li>
+<li>保留原来源线索 ID。正式服务沿用来源线索 ID 防重，以及适用的排期、供应商和门店范围校验。通过接收的线索继续按现行策略处理。</li>
+<li>东风日产示例覆盖已接收、重复线索和门店超范围。正式验收需验证实际 Excel 文件往返、权限、跨入口防重及处理结果留存。</li>
+</ul><div class="table-wrap"><table><thead><tr><th>补充验收场景</th><th>预期结果</th></tr></thead><tbody>
+<tr><td>下载品牌模板</td><td>仅有一个对应 <code>source_channel</code> 的获客渠道字段；说明清楚，与批次供应商分别填写。</td></tr>
+<tr><td>同批填写“线下活动”“私域”等不同渠道</td><td>逐行保留渠道，并按该行供应商编码或弹窗所选供应商确定归属。</td></tr>
+<tr><td>只选择品牌后下载并上传</td><td>能够下载模板，填写可用供应商编码的行可进入接收校验。供应商编码缺失或无效的行显示失败原因。</td></tr>
+<tr><td>选了默认供应商，文件也填写编码</td><td>有编码的行使用文件值，留空的行使用默认供应商。旧模板没有供应商编码列时，可在弹窗选供应商后上传。</td></tr>
+<tr><td>获客渠道留空</td><td>按选填处理，保留空值，不自动写入 DNDC 或其他渠道。</td></tr>
+<tr><td>相同供应商和来源线索 ID，仅改变渠道后重传</td><td>不因渠道变化绕过去重，按既有接收规则判定。</td></tr>
+<tr><td>SmartCode／排期不适用或门店超范围</td><td>按既有规则拒绝，不因已填渠道或选择 DNDC 自动放行。</td></tr>
+<tr><td>接收后查看详情、可选列及导出；失败行下载后重传</td><td>在所支持的展示／导出入口核对同一笔渠道原值；失败文件保留渠道及该行供应商编码，便于修正重传。</td></tr>
+<tr><td>使用旧模板或查看历史记录</td><td>字段编码与历史值保持兼容，渠道名称调整不改变供应商归属。</td></tr>
+</tbody></table></div><p>Chrome 已验证只选品牌即可下载模板、模板填供应商、弹窗选供应商、供应商缺失与无效提示、旧模板上传、同批逐行渠道、选填空值、失败行下载及复传、防重与排期门店校验，以及详情与 Excel 值一致。接收结果为当前会话的模拟数据，正式接收、持久化、跨入口防重与下发仍待联调。</p></section>
+<section><h2>关联材料</h2><p><a href="../核心文档/DKLinks_功能说明.html#lead-import-spec">功能规格与验收</a> · <a href="../核心文档/DKLinks_页面交互图.html#interaction-lead-import">页面交互</a> · <a href="../核心文档/DKLinks_业务流程.html#FLOW-001-import">业务流程</a> · <a href="../核心文档/DKLinks_版本日志.html#version-123">v1.2.3 初始版本</a> · <a href="../核心文档/DKLinks_版本日志.html#release-127-R4">v1.2.7 导入迭代</a></p></section>
+</main></body></html>
