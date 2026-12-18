@@ -318,6 +318,8 @@
         if (item.i === 1) {
           out.push((cell.querySelector('strong') || cell).textContent.trim());
           var phone = cell.querySelector('div:last-child'); out.push(phone ? phone.textContent.trim() : '');
+        } else if (item.th.dataset.columnKey === 'apikey' && row.dataset.receiveMethod === 'batch-import') {
+          out.push('');
         } else if (item.th.dataset.columnKey === 'field:source_channel') {
           out.push(row.dataset.sourceChannel || '');
         } else {

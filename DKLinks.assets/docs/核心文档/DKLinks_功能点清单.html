@@ -181,13 +181,14 @@ html { scrollbar-gutter: stable; }
 </style>
 <link rel="stylesheet" href="../../css/document-hero.css?v=20261023-blueprint-match">
 <link rel="stylesheet" href="../../css/docs-sidebar-controls.css?v=20261023-sidebar-controls">
+<link rel="stylesheet" href="../../css/document-reading-shell.css?v=20261218-reading-shell">
 </head>
 <body>
 <div class="page">
 <div class="doc-header">
   <h1>D客连 · 功能点清单</h1>
   <div class="doc-subtitle">按版本和模块核对功能范围。</div>
-  <p id="catalogReleaseContext"><a href="DKLinks_版本日志.html">返回版本日志</a></p>
+  <nav class="doc-reference-links" id="catalogReleaseContext" aria-label="关联文档"><a href="../../../DKLinks.html#dk-version-log" target="_top">版本日志</a></nav>
   <div class="doc-meta-list">
     <span><span class="meta-label">系统：</span>D客连 · SaaS平台</span>
     <span><span class="meta-label">板块：</span>多板块</span>
@@ -486,7 +487,8 @@ if (requestedRelease) {
   updateCatalogVersion();
   if (/^v\d\.\d\.\d$/.test(requestedRelease)) {
     var releaseLink = document.querySelector('#catalogReleaseContext a');
-    releaseLink.href += '#scope-' + requestedRelease.replace(/\D/g, '');
+    releaseLink.href = 'DKLinks_版本日志.html#scope-' + requestedRelease.replace(/\D/g, '');
+    releaseLink.removeAttribute('target');
     releaseLink.textContent = '查看 ' + requestedRelease + ' 的交付状态与验收依据';
   }
 }

@@ -239,6 +239,7 @@ html { scrollbar-gutter: stable; }
 .business-scenario-note{margin-top:18px;padding-top:14px;border-top:1px solid #dce5ef}.business-scenario-note h3{margin:0 0 8px;font-size:14px;line-height:1.6;color:#172b4d}.business-scenario-note p{margin:0 0 10px;line-height:1.75;color:#475569}.business-scenario-links{display:flex;flex-wrap:wrap;gap:6px 18px}.business-scenario-links a{font-size:13px;line-height:1.8;color:#003594;text-underline-offset:3px}
 </style>
 <link rel="stylesheet" href="../../css/document-hero.css?v=20261023-blueprint-match">
+<link rel="stylesheet" href="../../css/document-reading-shell.css?v=20261218-reading-shell">
 </head>
 <body>
 <div class="page">
@@ -395,7 +396,7 @@ html { scrollbar-gutter: stable; }
 <p>运营从「线索管理 → 线索列表」进入，在「导出数据」左侧点击「批量导入」。选择线索品牌后即可下载 Excel 模板。弹窗供应商选填。操作说明默认折叠，点击展开。</p>
 <p>模板依据「线索接收与下发配置」生成，包含启用的公共接收字段和所选品牌的启用字段。运营可在「供应商编码」工作表查看该品牌可用编码。每行优先使用文件填写的供应商编码，留空时使用弹窗所选供应商。运营填写「线索数据」工作表，保留列名和字段编码，沿用供应商原来源线索 ID，手机号及门店编码按文本填写，涉及排期时填写原 SmartCode。字段要求及枚举可在「字段说明」查看。</p>
 <h4 id="lead-import-validation">表格校验与失败反馈</h4>
-<p>原型支持 .xlsx，文件上限 5 MB，每批最多 1,000 条。上传时核对模板品牌与字段编码，逐行校验必填、格式、枚举值和供应商归属。供应商缺失或编码不可用的行提示原因。结果展示 Excel 行号、来源线索 ID、供应商归属、获客渠道、结果及原因。有通过校验的行时，「确认提交」提交这些行。有失败行时，点击「下载失败行」，按行号和原因修正，再重新上传。</p>
+<p>原型支持 .xlsx，文件上限 5 MB，每批最多 1,000 条。上传时核对模板品牌与字段编码，逐行校验必填、格式、枚举值和供应商归属。供应商缺失或编码不可用的行提示原因。结果展示 Excel 行号、来源线索 ID、供应商归属、获客渠道、结果及原因。获客渠道复用 source_channel，为选填文本；供应商归属与 API Key 分别记录。接收后详情来源信息单独展示供应商，批量导入无 API Key 时页面显示“未提供（批量导入）”，导出 API Key 为空，不使用供应商名称补齐。有通过校验的行时，「确认提交」提交这些行。有失败行时，点击「下载失败行」，按行号和原因修正，再重新上传。</p>
 <h4 id="lead-import-receive">统一接收与结果</h4>
 <p>正式服务按运营的品牌和供应商权限校验提交资格，再以真实供应商来源逐条进入统一接收链路，沿用来源线索 ID 防重及适用的 SmartCode、排期、门店范围规则。平台记录 Excel 来源、操作人和导入批次。通过接收后，按适用规则执行后续清洗、培育及下发，结果可在线索详情查看。</p>
 <p>东风日产样例用于验证三条通过表格校验后分别出现已接收、来源线索 ID 重复及门店超出供应商范围。验收时还需覆盖品牌字段隔离、模板不匹配、失败行修正重传及接口与导入跨入口防重。原型接收结果和已接收记录保留于当前会话，服务端权限、真实接收处理、持久化与厂商链路待实施和联调。</p>

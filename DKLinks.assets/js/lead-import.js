@@ -217,7 +217,7 @@
     }
   }
 
-  function publishReceived(values, supplierName, schedule) {
+  function publishReceived(values, supplier, schedule) {
     const code = 'IMPORT-DEMO-' + accepted.size;
     const brandName = brands.find(([id]) => id === brand.value)[1];
     const phone = values.customer_phone.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2');
@@ -227,7 +227,8 @@
     const detail = {
       code, brand: brandName, customerName: values.customer_name, phone,
       sourceId: values.source_lead_id, sourceChannel: values.source_channel,
-      apiKey: supplierName, vehicle: values.series_id || '—', store: values.store_id,
+      apiKey: '', receiveMethod: 'batch-import', supplierName: supplier.text, supplierCode: supplier.value,
+      vehicle: values.series_id || '—', store: values.store_id,
       levelHtml: escapeHTML(values.lead_level || '—'), receiveTime: received,
       statusHtml: '<span class="status-badge status-pending">待处理</span>',
       receiveResult: '已接收并保存（演示）', dispatchDecision: pending, blacklistCheck: '未执行',
@@ -239,6 +240,8 @@
     const row = document.createElement('tr');
     row.dataset.leadCode = code;
     row.dataset.sourceChannel = detail.sourceChannel || '';
+    row.dataset.receiveMethod = detail.receiveMethod;
+    row.dataset.supplierCode = detail.supplierCode;
     row.dataset.scheduleName = detail.scheduleName;
     if (schedule) row.dataset.scheduleId = schedule.id;
     row.insertCell().textContent = code;
@@ -248,7 +251,7 @@
     name.textContent = detail.customerName;
     masked.textContent = detail.phone;
     customer.append(name, masked);
-    for (const value of [brandName, detail.vehicle, values.lead_level || '—', supplierName, detail.store]) {
+    for (const value of [brandName, detail.vehicle, values.lead_level || '—', '未提供（批量导入）', detail.store]) {
       row.insertCell().textContent = value;
     }
     row.insertCell().innerHTML = detail.statusHtml;
@@ -281,7 +284,7 @@
       if (!account.storeIds?.includes(store)) return '意向门店超出供应商在排期内的关联范围';
     }
     accepted.add(key);
-    publishReceived(row.values, row.supplier.text, schedule);
+    publishReceived(row.values, row.supplier, schedule);
     return '';
   }
 

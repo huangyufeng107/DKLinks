@@ -21,6 +21,11 @@
   function openLeadFilterReview(review) {
     if (review === 'lead-store-date-config') { openLeadViewConfig(); return true; }
     if (review === 'lead-store-date') { openAllLeadList(); return true; }
+    if (review === 'lead-batch-import') {
+      openAllLeadList();
+      document.getElementById('openLeadImport').click();
+      return true;
+    }
     return false;
   }
   document.addEventListener('DOMContentLoaded', () => {
@@ -42,13 +47,13 @@
 
   const tabs = [
     ['prototype', '产品原型', './DKLinks.html'],
-    ['requirements', '需求说明', 'DKLinks.assets/docs/需求说明/index.html?v=20261210-v127-import'],
+    ['requirements', '需求说明', 'DKLinks.assets/docs/需求说明/index.html?v=20261218-source-identity-import'],
     ['system-blueprint', '技术参考 · 系统蓝图', 'DKLinks.assets/docs/核心文档/DKLinks_系统蓝图.html?v=20261201-test-drive-fields'],
-    ['function-doc', '功能说明', 'DKLinks.assets/docs/核心文档/DKLinks_功能说明.html?v=20261210-v127-import'],
+    ['function-doc', '功能说明', 'DKLinks.assets/docs/核心文档/DKLinks_功能说明.html?v=20261218-reading-shell'],
     ['interaction', '页面交互图', 'DKLinks.assets/docs/核心文档/DKLinks_页面交互图.html?v=20261210-v127-import'],
     ['business-flow', '业务流程', 'DKLinks.assets/docs/核心文档/DKLinks_业务流程.html?v=20261210-v127-import'],
-    ['feature-list', '功能点清单', 'DKLinks.assets/docs/核心文档/DKLinks_功能点清单.html?v=20261210-v127-import'],
-    ['version-log', '版本日志', 'DKLinks.assets/docs/核心文档/DKLinks_版本日志.html?v=20261210-v127-import']
+    ['feature-list', '功能点清单', 'DKLinks.assets/docs/核心文档/DKLinks_功能点清单.html?v=20261218-reading-shell'],
+    ['version-log', '版本日志', 'DKLinks.assets/docs/核心文档/DKLinks_版本日志.html?v=20261218-standard-prototype-labels']
   ];
   const primaryTabs = ['prototype', 'function-doc', 'business-flow', 'version-log'];
   const primaryTabFor = {
